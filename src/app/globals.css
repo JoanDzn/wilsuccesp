@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  /* Modo Oscuro por defecto (Luxury Dark Minimalist - #121212 y beige claro #F4F1EA) */
-  --bg-color: #121212;
-  --bg-elevated: #1a1b20;
-  --bg-card: rgba(26, 27, 32, 0.7);
-  --bg-card-hover: rgba(34, 36, 42, 0.85);
-  --bg-tag: #22242a;
-  --bg-tag-hover: #2b2e36;
+  /* Modo Oscuro por defecto (Midnight Slate / Obsidian Luxury - Azul noche profundo #0e161f y beige #F4F1EA) */
+  --bg-color: #0e161f;
+  --bg-elevated: #16202c;
+  --bg-card: rgba(22, 32, 44, 0.7);
+  --bg-card-hover: rgba(28, 40, 56, 0.85);
+  --bg-tag: #1c2836;
+  --bg-tag-hover: #243446;
   --border-color: rgba(255, 255, 255, 0.08);
   --border-hover: rgba(45, 114, 109, 0.4);
 

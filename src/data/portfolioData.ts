@@ -75,7 +75,7 @@ export const PORTFOLIO_DATA = {
 
   socials: [
     { name: 'Instagram', url: 'https://instagram.com/wilsuccesp', icon: 'Instagram' },
-    { name: 'YouTube', url: 'https://youtube.com/@wilsuccesp', icon: 'Youtube' },
+    { name: 'YouTube', url: 'https://youtube.com/@wilsuccespp', icon: 'Youtube' },
     { name: 'Twitter', url: 'https://twitter.com/wilsuccesp', icon: 'Twitter' },
     { name: 'Email', url: 'mailto:contacto@wilsuccesp.com', icon: 'Mail' },
   ] as SocialLink[],

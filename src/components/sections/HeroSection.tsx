@@ -3,7 +3,6 @@
 import React, { useState } from 'react';
 import { PORTFOLIO_DATA } from '@/data/portfolioData';
 import { Tag } from '@/components/ui/Tag';
-import { HeroWavesCanvas } from '@/components/ui/HeroWavesCanvas';
 import { motion } from 'framer-motion';
 import {
   Film,
@@ -37,16 +36,13 @@ export const HeroSection: React.FC = () => {
     <>
       {/* 1. SECCIÓN HEADER/HERO 100% DE PANTALLA — ESTILO OLIVER LATTA (extraweg - Imagen 1) */}
       <section className="relative min-h-screen w-full flex flex-col justify-between p-6 sm:p-12 lg:p-16 overflow-hidden">
-        {/* Fondo animado de olas sedosas con un poquito de color de lujo */}
-        <HeroWavesCanvas />
-
-        {/* Luz ambiental y gradientes de fondo minimalistas */}
+        {/* Iluminación de estudio cálida, moderna y viva (menos triste, con profundidad) */}
         <div
-          className="absolute top-1/3 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[550px] sm:w-[800px] h-[380px] bg-gradient-to-r from-[#2D726D]/20 via-[#e2a868]/10 to-transparent blur-[140px] pointer-events-none rounded-full"
+          className="absolute top-1/3 left-1/3 -translate-x-1/2 -translate-y-1/2 w-[600px] sm:w-[900px] h-[500px] bg-gradient-to-tr from-[#2D726D]/30 via-[#e2a868]/20 to-[#49b5ae]/10 blur-[150px] pointer-events-none rounded-full"
           aria-hidden="true"
         />
         <div
-          className="absolute bottom-1/4 right-1/4 w-[320px] h-[320px] bg-[#2D726D]/10 blur-[120px] pointer-events-none rounded-full"
+          className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-[#e2a868]/15 blur-[130px] pointer-events-none rounded-full"
           aria-hidden="true"
         />
 
