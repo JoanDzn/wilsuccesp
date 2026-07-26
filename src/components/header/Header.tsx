@@ -38,15 +38,15 @@ export const Header: React.FC<HeaderProps> = ({ onOpenContact }) => {
           aria-label="Inicio - Wilson Alvarado Wilsuccesp"
           className="group flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-[#49b5ae] rounded-xl"
         >
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#2D726D] to-[#1e4643] flex items-center justify-center border border-white/15 shadow-[0_0_15px_-3px_rgba(45,114,109,0.5)] group-hover:scale-105 transition-transform duration-300">
-            <span className="font-bold text-white text-base tracking-tighter">WA</span>
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#2D726D] to-[#1e4643] flex items-center justify-center border border-white/15 shadow-[0_0_15px_-3px_rgba(45,114,109,0.4)] group-hover:scale-105 transition-transform duration-300">
+            <span className="font-bold text-white text-sm tracking-tighter">WA</span>
           </div>
-          <div className="flex flex-col">
-            <span className="font-bold text-sm sm:text-base tracking-tight text-main group-hover:text-[#e2a868] transition-colors">
+          <div className="flex items-center gap-2.5">
+            <span className="font-bold text-base tracking-tight text-[#F4F1EA] group-hover:text-[#49b5ae] transition-colors">
               {PORTFOLIO_DATA.personal.brandName}
             </span>
-            <span className="text-[10px] uppercase tracking-widest text-[#a1a3a8]">
-              {PORTFOLIO_DATA.personal.name}
+            <span className="hidden sm:inline-block text-[10px] uppercase tracking-widest text-[#a1a3a8] px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 font-medium">
+              Video & UI/UX
             </span>
           </div>
         </a>

@@ -65,10 +65,9 @@ export const PORTFOLIO_DATA = {
     title: 'Diseñador Visual & Editor de Video Senior',
     experienceYears: '10+',
     location: 'Global / Remoto',
-    heroIntro:
-      'Como Diseñador y Editor de Video Senior de primer nivel, creo experiencias visuales cinematográficas y piezas de alto rendimiento que cautivan audiencias. Con una sólida base en UI/UX y ritmo narrativo, mis piezas audiovisuales transforman conceptos complejos en obras memorables.',
+    heroIntro: 'Historias visuales de nivel cinematográfico.',
     heroSubtext:
-      'Con más de una década de experiencia dirigiendo producciones audiovisuales, edición de video comercial, motion graphics y diseño de interfaces para marcas tecnológicas de lujo y estudios creativos líderes.',
+      'Wilson Alvarado (Wilsuccesp) • Diseñador Visual & Editor de Video Senior con más de una década de experiencia en montaje comercial, color grading, motion graphics y diseño UI/UX para marcas creativas y tecnológicas de lujo.',
     ctaText: 'Agendar Llamada',
     ctaUrl: '#contact',
     email: 'contacto@wilsuccesp.com',
