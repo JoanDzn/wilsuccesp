@@ -48,6 +48,54 @@
   --glass-bg: rgba(246, 245, 242, 0.8);
 }
 
+/* Adaptación automática perfecta para el Modo Claro en todos los componentes */
+.light [class*="text-[#F4F1EA]"]:not(.text-transparent),
+.light [class*="text-[#f4f1ea]"]:not(.text-transparent) {
+  color: var(--text-main) !important;
+}
+
+.light [class*="bg-[#F4F1EA]"],
+.light [class*="bg-[#f4f1ea]"] {
+  background-color: var(--text-main) !important;
+}
+
+.light [class*="text-[#a1a3a8]"] {
+  color: var(--text-muted) !important;
+}
+
+.light [class*="text-[#6b6e78]"] {
+  color: var(--text-subtle) !important;
+}
+
+.light [class*="bg-[#16171c]"],
+.light [class*="bg-[#1a1b20]"] {
+  background-color: var(--bg-card) !important;
+}
+
+.light [class*="bg-[#121317]"],
+.light [class*="bg-[#0e0f12]"] {
+  background-color: rgba(246, 245, 242, 0.98) !important;
+}
+
+.light [class*="bg-[#1e2026]"] {
+  background-color: var(--bg-tag) !important;
+}
+
+.light [class*="bg-white/5"] {
+  background-color: rgba(18, 18, 18, 0.05) !important;
+}
+
+.light [class*="bg-white/10"] {
+  background-color: rgba(18, 18, 18, 0.08) !important;
+}
+
+.light [class*="border-white/10"],
+.light [class*="border-white/5"],
+.light [class*="border-white/15"],
+.light [class*="border-white/20"] {
+  border-color: var(--border-color) !important;
+}
+
 @theme inline {
   --color-bg-dark: var(--bg-color);
   --color-bg-elevated: var(--bg-elevated);
@@ -56,6 +104,10 @@
   --color-border-subtle: var(--border-color);
   --color-text-main: var(--text-main);
   --color-text-muted: var(--text-muted);
+  --color-text-subtle: var(--text-subtle);
+  --color-main: var(--text-main);
+  --color-muted: var(--text-muted);
+  --color-subtle: var(--text-subtle);
   --color-accent: var(--accent-teal);
   --color-accent-light: var(--accent-teal-light);
   --color-accent-gold: var(--accent-gold);

@@ -2,24 +2,21 @@
 
 import React, { useState } from 'react';
 import { PORTFOLIO_DATA } from '@/data/portfolioData';
-import { Button } from '@/components/ui/Button';
 import { Tag } from '@/components/ui/Tag';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import {
   Film,
   Video,
   Sliders,
   Layers,
-  Sparkles,
   Wand2,
   Palette,
   Music,
-  ArrowRight,
   Play,
   Pause,
-  Volume2,
   Activity,
   CheckCircle2,
+  ArrowDown,
 } from 'lucide-react';
 
 export const HeroSection: React.FC = () => {
@@ -36,82 +33,107 @@ export const HeroSection: React.FC = () => {
   };
 
   return (
-    <section className="relative pt-32 sm:pt-40 lg:pt-44 pb-20 sm:pb-28 lg:pb-32 overflow-hidden">
-      {/* Luz ambiental y gradientes de fondo minimalistas de alto contraste */}
-      <div
-        className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] sm:w-[800px] h-[380px] bg-gradient-to-r from-[#2D726D]/20 via-[#e2a868]/10 to-transparent blur-[140px] pointer-events-none rounded-full"
-        aria-hidden="true"
-      />
-      <div
-        className="absolute top-1/3 right-1/4 w-[320px] h-[320px] bg-[#2D726D]/10 blur-[120px] pointer-events-none rounded-full"
-        aria-hidden="true"
-      />
+    <>
+      {/* 1. SECCIÓN HEADER/HERO 100% DE PANTALLA — ESTILO OLIVER LATTA (extraweg - Imagen 1) */}
+      <section className="relative min-h-screen w-full flex flex-col justify-between p-6 sm:p-12 lg:p-16 overflow-hidden">
+        {/* Luz ambiental y gradientes de fondo minimalistas */}
+        <div
+          className="absolute top-1/3 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[550px] sm:w-[800px] h-[380px] bg-gradient-to-r from-[#2D726D]/20 via-[#e2a868]/10 to-transparent blur-[140px] pointer-events-none rounded-full"
+          aria-hidden="true"
+        />
+        <div
+          className="absolute bottom-1/4 right-1/4 w-[320px] h-[320px] bg-[#2D726D]/10 blur-[120px] pointer-events-none rounded-full"
+          aria-hidden="true"
+        />
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-        {/* Marca escultórica en minúsculas al estilo 'extraweg' (Oliver Latta - Imagen 1) */}
+        {/* Espaciador superior para compensar el header flotante fijo */}
+        <div className="h-16 sm:h-20" />
+
+        {/* Marca principal 'wilsuccesp' en el centro a la izquierda */}
+        <div className="my-auto z-10 flex items-center justify-start max-w-6xl">
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            className="select-none text-left"
+          >
+            <h1 className="text-6xl sm:text-8xl lg:text-9xl font-black lowercase tracking-tight text-main leading-none">
+              wilsuccesp
+            </h1>
+          </motion.div>
+        </div>
+
+        {/* Pie inferior del Hero 100% — Redes Sociales abajo a la derecha */}
         <motion.div
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-6 select-none"
+          transition={{ duration: 0.8, delay: 0.3 }}
+          className="relative z-10 flex items-end justify-between w-full pt-6 border-t border-white/5"
         >
-          <span className="text-5xl sm:text-7xl lg:text-8xl font-black lowercase tracking-tight text-[#F4F1EA] inline-block">
-            wilsuccesp
-          </span>
-        </motion.div>
+          {/* Indicador discreto para hacer scroll hacia abajo */}
+          <a
+            href="#showreel-section"
+            aria-label="Desplazarse hacia el showreel audiovisual"
+            className="group flex items-center gap-2 text-xs uppercase tracking-widest text-muted hover:text-main transition-colors"
+          >
+            <span>scroll</span>
+            <ArrowDown className="w-3.5 h-3.5 group-hover:translate-y-1 transition-transform" />
+          </a>
 
-        {/* Titular escultórico y corto en 2-3 líneas */}
-        <motion.h1
+          {/* Redes sociales en la esquina inferior derecha del hero 100% */}
+          <div className="flex items-center gap-6 sm:gap-8 select-none">
+            {PORTFOLIO_DATA.socials.map((social) => (
+              <a
+                key={social.name}
+                href={social.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs sm:text-sm uppercase tracking-widest font-medium text-muted hover:text-[#49b5ae] transition-colors"
+              >
+                {social.name}
+              </a>
+            ))}
+          </div>
+        </motion.div>
+      </section>
+
+      {/* 2. SECCIÓN DE SHOWREEL Y HERRAMIENTAS ("lo de la segunda imagen un poco más abajo") */}
+      <section id="showreel-section" className="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-center">
+        {/* Titular cinematográfico que introduce el Showreel */}
+        <motion.h2
           initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#F4F1EA] max-w-4xl mx-auto mb-6 leading-[1.08] sm:leading-[1.05]"
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-main max-w-4xl mx-auto mb-6 leading-[1.08]"
         >
           Historias visuales de{' '}
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#49b5ae] via-[#75d4ce] to-[#e2a868]">
             nivel cinematográfico.
           </span>
-        </motion.h1>
+        </motion.h2>
 
-        {/* Subtítulo corto y elegante */}
+        {/* Subtítulo descriptivo */}
         <motion.p
           initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="text-base sm:text-lg lg:text-xl text-[#a1a3a8] max-w-2xl mx-auto mb-10 leading-relaxed font-normal"
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7, delay: 0.1 }}
+          className="text-base sm:text-lg text-muted max-w-2xl mx-auto mb-14 leading-relaxed"
         >
           {PORTFOLIO_DATA.personal.heroSubtext}
         </motion.p>
 
-        {/* Botones de acción principales */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-wrap items-center justify-center gap-4 mb-14 sm:mb-16"
-        >
-          <Button href="#contact" size="lg" icon={<Sparkles className="w-4 h-4" />}>
-            {PORTFOLIO_DATA.personal.ctaText}
-          </Button>
-          <Button
-            href="#projects"
-            variant="secondary"
-            size="lg"
-            icon={<ArrowRight className="w-4 h-4" />}
-          >
-            Explorar Proyectos & Showreel
-          </Button>
-        </motion.div>
-
         {/* Módulo Interactivo de Showreel Audiovisual de Lujo */}
         <motion.div
           initial={{ opacity: 0, y: 25 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          className="max-w-4xl mx-auto mb-16 rounded-3xl bg-[#16171c]/90 border border-white/10 overflow-hidden shadow-[0_20px_50px_-15px_rgba(0,0,0,0.7)] backdrop-blur-xl"
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          className="max-w-4xl mx-auto mb-20 rounded-3xl bg-[#16171c] border border-white/10 overflow-hidden shadow-[0_20px_50px_-15px_rgba(0,0,0,0.7)]"
         >
-          {/* Barra superior de estudio de video (Timecode + ESTADO REC) */}
-          <div className="flex items-center justify-between px-5 sm:px-6 py-3.5 bg-[#121317]/80 border-b border-white/10 text-xs">
+          {/* Barra superior de estudio de video */}
+          <div className="flex items-center justify-between px-5 sm:px-6 py-3.5 bg-[#121317] border-b border-white/10 text-xs">
             <div className="flex items-center gap-3">
               <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-red-500/15 border border-red-500/30 text-red-400 font-semibold tracking-wider text-[11px]">
                 <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
@@ -135,7 +157,7 @@ export const HeroSection: React.FC = () => {
           </div>
 
           {/* Área de Visualización Audiovisual (Simulador de Showreel Interactivo) */}
-          <div className="relative p-6 sm:p-10 flex flex-col items-center justify-center min-h-[220px] sm:min-h-[260px] bg-gradient-to-b from-transparent to-[#101115]/80">
+          <div className="relative p-6 sm:p-12 flex flex-col items-center justify-center min-h-[260px] sm:min-h-[300px] bg-gradient-to-b from-transparent to-[#101115]/80">
             {/* Ondas sonoras animadas en fondo */}
             <div className="absolute inset-x-8 bottom-6 flex items-end justify-between gap-1.5 opacity-25 pointer-events-none h-16">
               {[40, 65, 30, 85, 90, 45, 60, 75, 50, 95, 70, 40, 80, 55, 65, 85, 35, 70, 90, 60].map(
@@ -165,12 +187,12 @@ export const HeroSection: React.FC = () => {
                 )}
               </button>
 
-              <h3 className="text-lg sm:text-xl font-bold text-[#F4F1EA] mb-2">
+              <h3 className="text-lg sm:text-xl font-bold text-main mb-2">
                 {isPlayingShowreel
                   ? 'Showreel 2026 • Reproduciendo Montaje & Color'
                   : 'Showreel 2026 • Commercials, Color Grading & Motion Design'}
               </h3>
-              <p className="text-xs sm:text-sm text-[#a1a3a8]">
+              <p className="text-xs sm:text-sm text-muted">
                 {isPlayingShowreel
                   ? 'Sincronización milimétrica, diseño sonoro envolvente y etalonaje de lujo.'
                   : 'Haz clic para previsualizar el montaje de campañas globales, documentales y piezas de alto impacto.'}
@@ -179,7 +201,7 @@ export const HeroSection: React.FC = () => {
           </div>
 
           {/* Barra inferior de créditos creativos de la tarjeta */}
-          <div className="flex flex-wrap items-center justify-between gap-4 px-6 py-4 bg-[#121317]/90 border-t border-white/10 text-xs text-[#a1a3a8]">
+          <div className="flex flex-wrap items-center justify-between gap-4 px-6 py-4 bg-[#121317] border-t border-white/10 text-xs text-muted">
             <div className="flex items-center gap-4">
               <div className="flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 text-[#49b5ae]" />
@@ -190,7 +212,7 @@ export const HeroSection: React.FC = () => {
                 <span>Etalonaje Cinemático</span>
               </div>
             </div>
-            <div className="text-[#6b6e78]">
+            <div className="text-subtle">
               Disponible para proyectos publicitarios & corporativos
             </div>
           </div>
@@ -199,11 +221,12 @@ export const HeroSection: React.FC = () => {
         {/* Barra de Herramientas creativas y postproducción minimalista */}
         <motion.div
           initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.5 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
           className="pt-8 border-t border-white/10"
         >
-          <p className="text-[11px] sm:text-xs uppercase tracking-widest text-[#6b6e78] mb-5 font-semibold">
+          <p className="text-[11px] sm:text-xs uppercase tracking-widest text-subtle mb-6 font-semibold">
             Herramientas Creativas & Postproducción
           </p>
           <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
@@ -211,8 +234,9 @@ export const HeroSection: React.FC = () => {
               <motion.div
                 key={tech.name}
                 initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.4, delay: 0.5 + index * 0.04 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: index * 0.04 }}
               >
                 <Tag icon={getTechIcon(tech.name)} variant="default">
                   {tech.name}
@@ -221,7 +245,7 @@ export const HeroSection: React.FC = () => {
             ))}
           </div>
         </motion.div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 };
