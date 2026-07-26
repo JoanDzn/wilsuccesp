@@ -48,17 +48,16 @@ export const HeroSection: React.FC = () => {
       />
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-        {/* Píldora única de estado y rol al estilo Apple / Linear */}
+        {/* Marca escultórica en minúsculas al estilo 'extraweg' (Oliver Latta - Imagen 1) */}
         <motion.div
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs sm:text-sm text-[#a1a3a8] tracking-wide mb-8 shadow-sm"
+          className="mb-6 select-none"
         >
-          <span className="w-2 h-2 rounded-full bg-[#49b5ae] animate-pulse" />
-          <span className="font-medium text-[#F4F1EA]">WILSON ALVARADO</span>
-          <span className="text-white/30">•</span>
-          <span>CREATIVE DIRECTOR & SENIOR VIDEO EDITOR</span>
+          <span className="text-5xl sm:text-7xl lg:text-8xl font-black lowercase tracking-tight text-[#F4F1EA] inline-block">
+            wilsuccesp
+          </span>
         </motion.div>
 
         {/* Titular escultórico y corto en 2-3 líneas */}
@@ -66,7 +65,7 @@ export const HeroSection: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-[#F4F1EA] max-w-4xl mx-auto mb-6 leading-[1.08] sm:leading-[1.05]"
+          className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#F4F1EA] max-w-4xl mx-auto mb-6 leading-[1.08] sm:leading-[1.05]"
         >
           Historias visuales de{' '}
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#49b5ae] via-[#75d4ce] to-[#e2a868]">
