@@ -129,3 +129,15 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--accent-teal);
 }
+
+/* Ocultar el indicador de desarrollo "N" de Next.js en la esquina inferior izquierda */
+nextjs-portal,
+[data-nextjs-toast],
+[data-nextjs-dialog-overlay],
+[data-nextjs-toast-wrapper],
+#next-logo {
+  display: none !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
