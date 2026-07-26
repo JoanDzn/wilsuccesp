@@ -82,17 +82,19 @@ export const HeroSection: React.FC = () => {
 
           {/* Redes sociales en la esquina inferior derecha del hero 100% */}
           <div className="flex items-center gap-6 sm:gap-8 select-none">
-            {PORTFOLIO_DATA.socials.map((social) => (
-              <a
-                key={social.name}
-                href={social.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs sm:text-sm uppercase tracking-widest font-medium text-muted hover:text-[#49b5ae] transition-colors"
-              >
-                {social.name}
-              </a>
-            ))}
+            {PORTFOLIO_DATA.socials
+              .filter((social) => social.name !== 'Email')
+              .map((social) => (
+                <a
+                  key={social.name}
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs sm:text-sm uppercase tracking-widest font-medium text-muted hover:text-[#49b5ae] transition-colors"
+                >
+                  {social.name}
+                </a>
+              ))}
           </div>
         </motion.div>
       </section>

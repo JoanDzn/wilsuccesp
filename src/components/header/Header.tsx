@@ -161,17 +161,19 @@ export const Header: React.FC<HeaderProps> = ({ onOpenContact }) => {
             {/* Pie inferior del menú con redes sociales y conmutador de tema */}
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-white/10 text-xs text-[#a1a3a8]">
               <div className="flex items-center gap-6">
-                {PORTFOLIO_DATA.socials.map((social) => (
-                  <a
-                    key={social.name}
-                    href={social.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-[#F4F1EA] transition-colors uppercase tracking-widest font-medium"
-                  >
-                    {social.name}
-                  </a>
-                ))}
+                {PORTFOLIO_DATA.socials
+                  .filter((social) => social.name !== 'Email')
+                  .map((social) => (
+                    <a
+                      key={social.name}
+                      href={social.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-[#F4F1EA] transition-colors uppercase tracking-widest font-medium"
+                    >
+                      {social.name}
+                    </a>
+                  ))}
               </div>
 
               <div className="flex items-center gap-4">
