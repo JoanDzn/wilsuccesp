@@ -56,7 +56,10 @@ export default function RootLayout({
       className={`dark ${inter.variable} ${poppins.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col font-sans selection:bg-[#2D726D]/30 selection:text-[#F4F1EA]">
+      <body
+        className="min-h-full flex flex-col font-sans selection:bg-[#2D726D]/30 selection:text-[#F4F1EA]"
+        suppressHydrationWarning
+      >
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>

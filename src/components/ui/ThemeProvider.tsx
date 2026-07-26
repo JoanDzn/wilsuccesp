@@ -53,7 +53,9 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme, setTheme }}>
-      <div className={mounted ? 'transition-colors duration-300' : ''}>{children}</div>
+      <div className={mounted ? 'transition-colors duration-300' : ''} suppressHydrationWarning>
+        {children}
+      </div>
     </ThemeContext.Provider>
   );
 };
