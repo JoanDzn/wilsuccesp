@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { PORTFOLIO_DATA } from '@/data/portfolioData';
 import { Tag } from '@/components/ui/Tag';
+import { HeroWavesCanvas } from '@/components/ui/HeroWavesCanvas';
 import { motion } from 'framer-motion';
 import {
   Film,
@@ -36,6 +37,9 @@ export const HeroSection: React.FC = () => {
     <>
       {/* 1. SECCIÓN HEADER/HERO 100% DE PANTALLA — ESTILO OLIVER LATTA (extraweg - Imagen 1) */}
       <section className="relative min-h-screen w-full flex flex-col justify-between p-6 sm:p-12 lg:p-16 overflow-hidden">
+        {/* Fondo animado de olas sedosas con un poquito de color de lujo */}
+        <HeroWavesCanvas />
+
         {/* Luz ambiental y gradientes de fondo minimalistas */}
         <div
           className="absolute top-1/3 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[550px] sm:w-[800px] h-[380px] bg-gradient-to-r from-[#2D726D]/20 via-[#e2a868]/10 to-transparent blur-[140px] pointer-events-none rounded-full"
@@ -49,15 +53,15 @@ export const HeroSection: React.FC = () => {
         {/* Espaciador superior para compensar el header flotante fijo */}
         <div className="h-16 sm:h-20" />
 
-        {/* Marca principal 'wilsuccesp' en el centro a la izquierda */}
-        <div className="my-auto z-10 flex items-center justify-start max-w-6xl">
+        {/* Marca principal 'wilsuccesp' movida un poco más al centro y con tamaño reducido en un 25% */}
+        <div className="my-auto z-10 flex items-center justify-start max-w-6xl pl-6 sm:pl-16 lg:pl-28 xl:pl-36">
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
             className="select-none text-left"
           >
-            <h1 className="text-6xl sm:text-8xl lg:text-9xl font-black lowercase tracking-tight text-main leading-none">
+            <h1 className="text-5xl sm:text-7xl lg:text-[6rem] font-black lowercase tracking-tight text-main leading-none">
               wilsuccesp
             </h1>
           </motion.div>
