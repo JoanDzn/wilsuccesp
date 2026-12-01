@@ -72,11 +72,11 @@ export function OrganicUnderline({ className = '' }: { className?: string }) {
       fill="none"
       preserveAspectRatio="none"
       aria-hidden="true"
-      className={`pointer-events-none select-none w-full h-[14px] sm:h-[18px] ${className}`}
+      className={`pointer-events-none select-none w-full ${className || 'h-[14px] sm:h-[18px]'}`}
     >
       <path
         d="M4 11.5C82 4.5 232 3.2 356 9.8"
-        stroke="#2563EB"
+        stroke="#1B64F2"
         strokeWidth="4.8"
         strokeLinecap="round"
       />

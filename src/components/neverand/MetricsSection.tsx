@@ -3,62 +3,55 @@
 import React from 'react';
 import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
-import { NEVERAND_DATA } from '@/data/neverandData';
+import { NEVERAND_DATA, getWhatsAppUrl } from '@/data/neverandData';
 
-interface MetricsSectionProps {
-  onOpenDiagnostic: () => void;
-}
-
-export function MetricsSection({ onOpenDiagnostic }: MetricsSectionProps) {
+export function MetricsSection() {
   const { metrics } = NEVERAND_DATA;
 
   return (
     <section
       id="resultados"
-      className="bg-[#09090B] py-24 sm:py-32 border-t border-white/8"
+      className="bg-[var(--nv-bg)] py-24 sm:py-32 border-t border-[var(--nv-line)]"
     >
-      <div className="max-w-[1120px] mx-auto px-5 sm:px-8">
-        {/* Cabecera minimalista */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div className="max-w-[620px]">
-            <p className="text-[12px] font-medium uppercase tracking-[0.12em] text-[#60A5FA]">
-              {metrics.label}
-            </p>
-            <h2 className="mt-4 text-[34px] sm:text-[48px] lg:text-[56px] font-semibold tracking-[-0.045em] leading-[1.03] text-[#F5F6FA]">
-              {metrics.title}
-            </h2>
-          </div>
-          <p className="max-w-[380px] text-[15px] font-normal leading-[1.6] text-[#A1A6B4]">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8">
+        <div className="max-w-[680px]">
+          <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[var(--nv-accent)]">
+            {metrics.label}
+          </p>
+          <h2 className="mt-3.5 text-[34px] sm:text-[44px] lg:text-[50px] font-bold tracking-[-0.032em] leading-[1.06] text-[var(--nv-ink)] text-balance">
+            {metrics.title}
+          </h2>
+          <p className="mt-4 max-w-xl text-[15.5px] sm:text-[16.5px] font-normal leading-[1.6] text-[var(--nv-ink-2)]">
             {metrics.subtitle}
           </p>
         </div>
 
-        {/* 4 Números tipográficos monumentales en retícula plana 1px */}
-        <div className="mt-14 sm:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-y border-white/8 divide-y sm:divide-y-0 sm:gap-px bg-white/8">
+        {/* 4 Números tipográficos monumentales */}
+        <div className="mt-14 sm:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-y border-[var(--nv-line)] divide-y sm:divide-y-0 sm:gap-px bg-[var(--nv-line)]">
           {metrics.figures.map((fig) => (
             <div
               key={fig.value}
-              className="bg-[#09090B] py-9 sm:py-10 px-2 sm:px-7 first:sm:pl-0 last:sm:pr-0 flex flex-col justify-between"
+              className="bg-[var(--nv-bg)] py-9 sm:py-10 px-2 sm:px-7 first:sm:pl-0 last:sm:pr-0 flex flex-col justify-between"
             >
-              <p className="text-[46px] sm:text-[54px] lg:text-[60px] font-semibold tracking-[-0.045em] leading-none text-[#F5F6FA] tabular-nums">
+              <p className="text-[44px] sm:text-[52px] lg:text-[58px] font-bold tracking-[-0.035em] leading-none text-[var(--nv-ink)] tabular-nums">
                 {fig.value}
               </p>
-              <p className="mt-4 text-[14px] font-normal leading-[1.55] text-[#A1A6B4]">
+              <p className="mt-4 text-[14px] font-normal leading-[1.55] text-[var(--nv-ink-2)]">
                 {fig.label}
               </p>
             </div>
           ))}
         </div>
 
-        {/* 3 Filas horizontales minimalistas de casos con resultado resaltado en blanco bold (inspiración Consulting.com) */}
-        <div className="mt-14 sm:mt-16 divide-y divide-white/8 border-y border-white/8">
+        {/* 3 Filas horizontales minimalistas de casos */}
+        <div className="mt-14 sm:mt-16 divide-y divide-[var(--nv-line)] border-y border-[var(--nv-line)]">
           {metrics.highlights.map((item) => (
             <article
               key={item.id}
               className="py-7 sm:py-8 grid grid-cols-1 md:grid-cols-12 gap-5 items-center"
             >
               <div className="md:col-span-4 flex items-center gap-4">
-                <div className="relative w-12 h-12 rounded-full overflow-hidden border border-white/14 shrink-0 bg-[#111218]">
+                <div className="relative w-12 h-12 rounded-full overflow-hidden border border-[var(--nv-line-strong)] shrink-0 bg-[var(--nv-card)]">
                   <Image
                     src={item.avatar}
                     alt={item.name}
@@ -68,32 +61,32 @@ export function MetricsSection({ onOpenDiagnostic }: MetricsSectionProps) {
                   />
                 </div>
                 <div className="min-w-0">
-                  <h3 className="text-[16px] font-semibold tracking-[-0.02em] text-[#F5F6FA] truncate">
+                  <h3 className="text-[16px] font-semibold tracking-[-0.02em] text-[var(--nv-ink)] truncate">
                     {item.name}
                   </h3>
-                  <p className="text-[13px] text-[#717787] truncate">{item.role}</p>
+                  <p className="text-[13px] text-[var(--nv-ink-3)] truncate">{item.role}</p>
                 </div>
               </div>
 
-              <p className="md:col-span-8 text-[15px] sm:text-[16px] font-normal leading-[1.6] text-[#A1A6B4]">
+              <p className="md:col-span-8 text-[15px] sm:text-[16px] font-normal leading-[1.6] text-[var(--nv-ink-2)]">
                 {item.before}{' '}
-                <strong className="font-semibold text-[#F5F6FA]">{item.boldOutcome}</strong>{' '}
+                <strong className="font-semibold text-[var(--nv-ink)]">{item.boldOutcome}</strong>{' '}
                 {item.after}
               </p>
             </article>
           ))}
         </div>
 
-        {/* CTA único coherente */}
         <div className="mt-12 flex justify-center">
-          <button
-            type="button"
-            onClick={onOpenDiagnostic}
-            className="inline-flex items-center gap-2.5 rounded-full bg-[#2563EB] hover:bg-[#3B82F6] text-white px-8 py-4 text-[15px] font-medium tracking-[-0.01em] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+          <a
+            href={getWhatsAppUrl()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-2 rounded-full bg-[#1B64F2] hover:bg-[#1550C4] text-white px-7 py-3.5 text-[15px] font-medium tracking-[-0.01em] shadow-[0_8px_22px_-6px_rgba(27,100,242,0.42)] transition-all duration-200"
           >
-            <span>Comprobar si encajo</span>
-            <ArrowRight className="w-4 h-4" />
-          </button>
+            <span>Aplicar</span>
+            <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+          </a>
         </div>
       </div>
     </section>

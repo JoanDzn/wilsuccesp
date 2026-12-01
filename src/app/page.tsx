@@ -1,42 +1,28 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import { Header } from '@/components/neverand/Header';
 import { HeroSection } from '@/components/neverand/HeroSection';
 import { MechanismSection } from '@/components/neverand/MechanismSection';
+import { WorkSection } from '@/components/neverand/WorkSection';
 import { ServicesSection } from '@/components/neverand/ServicesSection';
-import { BeforeAfterSection } from '@/components/neverand/BeforeAfterSection';
 import { MetricsSection } from '@/components/neverand/MetricsSection';
-import { TestimonialsSection } from '@/components/neverand/TestimonialsSection';
 import { FinalCtaAndFooter } from '@/components/neverand/FinalCtaAndFooter';
-import { DiagnosticModal } from '@/components/neverand/DiagnosticModal';
 
 export default function HomePage() {
-  const [diagnosticOpen, setDiagnosticOpen] = useState(false);
-
   return (
-    <div className="min-h-screen flex flex-col bg-[#09090B] text-[#F5F6FA]">
+    <div className="min-h-screen flex flex-col bg-[var(--nv-bg)] text-[var(--nv-ink)]">
       <Header />
 
       <main className="flex-1">
-        <HeroSection onOpenDiagnostic={() => setDiagnosticOpen(true)} />
-        {/* Módulo conservado intacto: El Mecanismo */}
+        <HeroSection />
         <MechanismSection />
-        <ServicesSection onOpenDiagnostic={() => setDiagnosticOpen(true)} />
-        {/* Módulo conservado intacto: Paso 1 Comparador Antes / Después */}
-        <BeforeAfterSection />
-        <MetricsSection onOpenDiagnostic={() => setDiagnosticOpen(true)} />
-        {/* Módulo conservado intacto: Carrusel de Creadores Reales */}
-        <TestimonialsSection />
+        <WorkSection />
+        <ServicesSection />
+        <MetricsSection />
       </main>
 
-      {/* Bloque #aplicar conservado intacto + Footer minimalista */}
-      <FinalCtaAndFooter onOpenDiagnostic={() => setDiagnosticOpen(true)} />
-
-      <DiagnosticModal
-        isOpen={diagnosticOpen}
-        onClose={() => setDiagnosticOpen(false)}
-      />
+      <FinalCtaAndFooter />
     </div>
   );
 }

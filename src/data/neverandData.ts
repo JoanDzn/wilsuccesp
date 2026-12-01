@@ -1,10 +1,16 @@
 export interface FanCreatorCard {
   id: string;
   handle: string;
+  instagramUrl: string;
   name: string;
   role: string;
   image: string;
   imagePosition?: string;
+  imageCrop?: {
+    objectPosition: string;
+    transformOrigin: string;
+    scale: number;
+  };
   rotateDeg: number;
   offsetY: number;
 }
@@ -58,6 +64,26 @@ export interface AgencyService {
   description: string;
   deliverables: string[];
   highlight?: boolean;
+}
+
+export interface PlanFeature {
+  text: string;
+  included: boolean;
+  badge?: string;
+  badgeStyle?: 'subtle' | 'solid';
+}
+
+export interface PricingPlan {
+  id: string;
+  name: string;
+  tagline: string;
+  price: string;
+  period: string;
+  ctaLabel: string;
+  icon: 'zap' | 'star' | 'shield';
+  recommended?: boolean;
+  recommendedLabel?: string;
+  features: PlanFeature[];
 }
 
 export interface VideoTestimonial {
@@ -115,28 +141,48 @@ export interface StudioLabCard {
   image: string;
 }
 
+export const WHATSAPP_NUMBER = '34600000000';
+
+export function getWhatsAppUrl(customMessage?: string) {
+  const text =
+    customMessage ??
+    'Hola Neverand Agency, quiero información para escalar el contenido y la edición de mi marca.';
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+}
+
+export interface WorkShowcaseItem {
+  id: string;
+  creator: string;
+  title: string;
+  format: 'youtube' | 'short';
+  formatLabel: string;
+  metric: string;
+  image: string;
+  objectPosition?: string;
+}
+
 export const NEVERAND_DATA = {
   brand: {
     name: 'Neverand Agency',
+    handle: '@NeverandAgency',
     shortName: 'NEVERAND',
     tagline: 'Agencia de Marketing Digital, Edición y Estrategia de Marca',
     email: 'hola@neverand.agency',
+    instagramUrl: 'https://instagram.com/neverandagency',
     location: 'Global · Producción Remota 24/7',
     copyright: '© 2026 Neverand Agency. Todos los derechos reservados.',
   },
 
   navLinks: [
-    { label: 'El Mecanismo', href: '#sistema' },
-    { label: 'Servicios', href: '#servicios' },
-    { label: 'Resultados', href: '#resultados' },
-    { label: 'Creadores', href: '#casos' },
+    { label: 'Creadores', href: '#creadores' },
+    { label: 'Trabajos', href: '#trabajos' },
+    { label: 'Planes', href: '#planes' },
   ],
 
   hero: {
-    eyebrow: 'Neverand Agency · Producción & Estrategia Orgánica',
-    headlineTop: 'Convertimos tu contenido',
-    headlineMid: 'en el canal más rentable',
-    headlineMuted: 'de tu marca.',
+    headlineTop: 'Las vistas no pagan facturas.',
+    headlineMid: 'La autoridad y la estrategia sí.',
+    headlineMuted: '',
     proofHighlight: '+18M vistas orgánicas/mes',
     proofAvatars: [
       '/images/creators/tino-avatar.jpg',
@@ -151,7 +197,7 @@ export const NEVERAND_DATA = {
       'Entregas en 48h',
     ],
     subtitle:
-      'Editores dedicados de formato largo y corto, consultoría y dirección de marca para creadores y fundadores que ya ganan — y quieren escalar en orgánico.',
+      'Instalamos el sistema creativo y de producción que transforma tu marca en el referente de tu nicho y atrae clientes cualificados cada mes.',
     ctaLabel: 'Comprobar si encajo',
     secondaryCtaLabel: 'Ver cómo funciona',
     vslImage: '/images/neverand/vsl-cover.jpg',
@@ -165,23 +211,6 @@ export const NEVERAND_DATA = {
       'Torete',
       'Izan Alonso',
       'Roger Blanco',
-    ],
-  },
-
-  manifesto: {
-    label: 'Por qué existe Neverand',
-    title: 'La mayoría del contenido en redes hoy es ruido.',
-    paragraphs: [
-      'Contratar a un editor suelto que solo corta silencios y pega subtítulos genéricos no construye autoridad ni trae clientes. Solo te hace perder horas revisando piezas que nadie recuerda.',
-      'En Neverand Agency integramos estrategia de marca, dirección creativa y editores dedicados de formato largo y corto en una sola célula. Tú grabas; nosotros nos encargamos de que cada pieza eleve tu posicionamiento y convierta audiencia en negocio.',
-    ],
-    signature: 'Neverand Agency · Dirección Creativa & Estrategia',
-    image: '/images/neverand/vsl-cover.jpg',
-    imageCaption: 'Célula dedicada · Estrategia, edición larga y corta bajo un mismo techo',
-    pillars: [
-      { title: 'Criterio editorial', desc: 'Cada corte, guion y miniatura responde a retención y posicionamiento.' },
-      { title: 'Velocidad 48h', desc: 'Flujo predecible sin perseguir freelancers ni frenar tu calendario.' },
-      { title: 'Enfoque comercial', desc: 'Contenido pensado para atraer clientes cualificados, no solo visitas vacías.' },
     ],
   },
 
@@ -237,64 +266,78 @@ export const NEVERAND_DATA = {
       {
         id: 'fan-tino',
         handle: '@tinomossu',
+        instagramUrl: 'https://www.instagram.com/tino.mossu/',
         name: 'Tino Mossu',
         role: 'Negocios & High-Ticket',
         image: '/images/creators/tino-avatar.jpg',
+        imageCrop: { objectPosition: '56% 18%', transformOrigin: '56% 20%', scale: 1.28 },
         rotateDeg: -11,
         offsetY: 42,
       },
       {
         id: 'fan-teo',
         handle: '@teotinivelli',
+        instagramUrl: 'https://www.instagram.com/teotinivelli/',
         name: 'Teo Tinivelli',
         role: 'Ventas Digitales & Closing',
         image: '/images/creators/teo-portrait.jpg',
+        imageCrop: { objectPosition: '28% 18%', transformOrigin: '30% 22%', scale: 1.25 },
         rotateDeg: -7,
         offsetY: 18,
       },
       {
         id: 'fan-alekai',
         handle: '@alekaig',
+        instagramUrl: 'https://www.instagram.com/alekaig/',
         name: 'Alekai',
         role: 'Desarrollo Personal · 120K YT',
         image: '/images/creators/alekai-portrait.jpg',
+        imageCrop: { objectPosition: '50% 34%', transformOrigin: '50% 35%', scale: 1.08 },
         rotateDeg: -3.5,
         offsetY: 5,
       },
       {
         id: 'fan-merkadiere',
         handle: '@merkadiere',
+        instagramUrl: 'https://www.instagram.com/merkadiere/',
         name: 'Merkadiere',
         role: 'Marca Personal & Estrategia',
         image: '/images/creators/merka-portrait.jpg',
+        imageCrop: { objectPosition: '62% 24%', transformOrigin: '62% 26%', scale: 1.48 },
         rotateDeg: 0,
         offsetY: 0,
       },
       {
         id: 'fan-torete',
         handle: '@toretevidal',
+        instagramUrl: 'https://www.instagram.com/toretevidal/',
         name: 'Torete',
         role: 'Motor, Lujo & Emprendimiento',
         image: '/images/creators/torete-portrait.jpg',
+        imageCrop: { objectPosition: '46% 20%', transformOrigin: '46% 22%', scale: 1.28 },
         rotateDeg: 3.5,
         offsetY: 5,
       },
       {
         id: 'fan-izan',
         handle: '@izanalonso1',
+        instagramUrl: 'https://www.instagram.com/izanalonso1/',
         name: 'Izan Alonso',
         role: 'Agencias Digitales & IA',
         image: '/images/creators/izan-avatar.jpg',
+        imageCrop: { objectPosition: '38% 24%', transformOrigin: '38% 26%', scale: 1.18 },
         rotateDeg: 7,
         offsetY: 18,
       },
       {
         id: 'fan-roger',
         handle: '@rogerblanco',
+        instagramUrl: 'https://www.instagram.com/rogerblanco/',
         name: 'Roger Blanco',
         role: 'E-Commerce & Negocios Digitales',
         image: '/images/creators/roger-portrait.jpg',
         imagePosition: 'object-[48%_48%]',
+        imageCrop: { objectPosition: '48% 48%', transformOrigin: '48% 48%', scale: 1.48 },
         rotateDeg: 11,
         offsetY: 42,
       },
@@ -827,6 +870,76 @@ export const NEVERAND_DATA = {
     ] as BeforeAfterProfile[],
   },
 
+  plans: {
+    label: 'Planes',
+    title: 'Elige la célula exacta para escalar tu contenido.',
+    subtitle:
+      'Sin contratos opacos ni editores improvisados. Integra un equipo dedicado adaptado a tu ritmo de publicación y objetivos comerciales.',
+    items: [
+      {
+        id: 'esencial',
+        name: 'Esencial',
+        tagline: 'Consistencia diaria en formato corto de alto impacto',
+        price: '$1.500',
+        period: '/ mes',
+        ctaLabel: 'Empezar con Esencial',
+        icon: 'zap',
+        features: [
+          { text: '16 a 20 piezas cortas al mes (Reels, TikTok, Shorts)', included: true },
+          { text: 'Hooks visuales diseñados para los primeros 2s', included: true },
+          { text: 'Subtítulos de marca + diseño sonoro', included: true },
+          { text: 'Guiones y ángulos orientados a retención', included: true },
+          { text: 'Entregas garantizadas en 48h', included: true },
+          { text: 'Canal directo con tu editor asignado', included: true },
+          { text: 'Revisión mensual de curvas de retención', included: true },
+          { text: 'Edición de contenido largo en YouTube', included: false },
+          { text: 'Consultoría y rebranding integral de marca', included: false },
+        ],
+      },
+      {
+        id: 'escala',
+        name: 'Escala',
+        tagline: 'Para creadores que construyen autoridad en largo y corto',
+        price: '$3.200',
+        period: '/ mes',
+        ctaLabel: 'Elegir Escala',
+        icon: 'star',
+        recommended: true,
+        recommendedLabel: 'RECOMENDADO',
+        features: [
+          { text: 'Todo lo incluido en el plan Esencial', included: true },
+          { text: '24 a 30 piezas cortas mensuales', included: true },
+          { text: '4 videos largos de YouTube al mes', included: true, badge: 'ESCALA', badgeStyle: 'subtle' },
+          { text: 'Miniaturas de alto CTR + packaging completo', included: true, badge: 'ESCALA', badgeStyle: 'subtle' },
+          { text: 'Color grading y edición narrativa cinematográfica', included: true },
+          { text: 'Auditoría y optimización de perfil embudo', included: true },
+          { text: 'Sesiones quincenales de estrategia y retención', included: true },
+          { text: 'Prioridad de entrega en 24–48h', included: true },
+          { text: 'Dirección creativa exclusiva + equipo multi-canal', included: false },
+        ],
+      },
+      {
+        id: 'partner',
+        name: 'Partner',
+        tagline: 'Departamento completo de contenido y dirección de marca',
+        price: '$5.500',
+        period: '/ mes',
+        ctaLabel: 'Aplicar a Partner',
+        icon: 'shield',
+        features: [
+          { text: 'Volumen coordinado de largo + corto formato', included: true },
+          { text: 'Célula dedicada: editores senior + diseñador CTR', included: true },
+          { text: 'Rebranding integral y dirección visual 360°', included: true, badge: 'PARTNER', badgeStyle: 'solid' },
+          { text: 'Producción de VSLs, documentales y podcasts', included: true, badge: 'PARTNER', badgeStyle: 'solid' },
+          { text: 'Calendario editorial, guiones y reportes KPI', included: true, badge: 'PARTNER', badgeStyle: 'solid' },
+          { text: 'Optimización continua de embudo orgánico', included: true, badge: 'PARTNER', badgeStyle: 'solid' },
+          { text: 'Distribución multiplataforma (YT, IG, TikTok, X)', included: true },
+          { text: 'Soporte prioritario 1 a 1 con dirección creativa', included: true },
+        ],
+      },
+    ] as PricingPlan[],
+  },
+
   services: {
     badge: 'ECOSISTEMA NEVERAND',
     title: 'Todo lo que necesita tu marca para dominar en video y orgánico',
@@ -1081,15 +1194,81 @@ export const NEVERAND_DATA = {
   finalCta: {
     eyebrow: 'Agencia de Marketing & Contenido · Neverand Agency',
     title: '¿Listo para llevar tu marca y tu contenido al siguiente nivel?',
-    buttonLabel: 'Comprobar si encajo',
-    footnote: 'Si encajamos, agendaremos una sesión estratégica 1 a 1 para diseñar tu plan.',
+    buttonLabel: 'Aplicar',
+    footnote: 'Escríbenos directo por WhatsApp y revisamos tu canal en menos de 24h.',
     thumbnails: [
-      { image: '/images/creators/tino-biz-1.jpg', label: 'TINO MOSSU' },
       { image: '/images/creators/merkadiere-vid-3.jpg', label: 'MERKADIERE' },
       { image: '/images/creators/alekai-vid-1.jpg', label: 'ALEKAI' },
       { image: '/images/creators/izan-vid-1.jpg', label: 'IZAN ALONSO' },
-      { image: '/images/creators/torete-real-vid-1.jpg', label: 'TORETE' },
+      { image: '/images/creators/merkadiere-vid-2.jpg', label: 'MERKADIERE' },
+      { image: '/images/creators/alekai-vid-3.jpg', label: 'ALEKAI' },
+      { image: '/images/creators/izan-vid-3.jpg', label: 'IZAN ALONSO' },
+      { image: '/images/creators/merkadiere-vid-1.jpg', label: 'MERKADIERE' },
+      { image: '/images/creators/izan-vid-2.jpg', label: 'IZAN ALONSO' },
     ],
+  },
+
+  work: {
+    label: 'Trabajos',
+    title: 'Contenido real editado para retener.',
+    subtitle:
+      'Selección de piezas de YouTube y formato corto producidas junto a los creadores con los que trabajamos.',
+    items: [
+      {
+        id: 'w-1',
+        creator: 'Merkadiere',
+        title: 'Así es crear una marca personal desde Rumania (Lock In)',
+        format: 'youtube',
+        formatLabel: 'YouTube · Largo',
+        metric: '61% retención',
+        image: '/images/creators/merkadiere-vid-3.jpg',
+      },
+      {
+        id: 'w-2',
+        creator: 'Izan Alonso',
+        title: 'Cómo escalar una agencia digital con sistemas de IA',
+        format: 'youtube',
+        formatLabel: 'YouTube · Largo',
+        metric: '9,2% CTR',
+        image: '/images/creators/izan-vid-1.jpg',
+      },
+      {
+        id: 'w-3',
+        creator: 'Alekai',
+        title: 'Guía definitiva de disciplina y enfoque diario',
+        format: 'youtube',
+        formatLabel: 'YouTube · Largo',
+        metric: '+340K vistas',
+        image: '/images/creators/alekai-vid-1.jpg',
+      },
+      {
+        id: 'w-4',
+        creator: 'Tino Mossu',
+        title: 'Mentalidad comercial y cierre high-ticket en clips diarios',
+        format: 'short',
+        formatLabel: 'Reels & Shorts',
+        metric: '+890K vistas',
+        image: '/images/creators/tino-biz-1.jpg',
+      },
+      {
+        id: 'w-5',
+        creator: 'Torete',
+        title: 'Bugatti Mistral al detalle — ritmo y diseño sonoro',
+        format: 'short',
+        formatLabel: 'Reels & TikTok',
+        metric: '+520K vistas',
+        image: '/images/creators/torete-real-vid-1.jpg',
+      },
+      {
+        id: 'w-6',
+        creator: 'Teo Tinivelli',
+        title: 'Extractos de venta y objeciones en formato vertical',
+        format: 'short',
+        formatLabel: 'Shorts & Reels',
+        metric: 'x3.1 retención',
+        image: '/images/creators/teo-vid-1.jpg',
+      },
+    ] as WorkShowcaseItem[],
   },
 
   footer: {
@@ -1097,12 +1276,12 @@ export const NEVERAND_DATA = {
       'Agencia de marketing digital, edición de video (formato largo y corto) y consultoría estratégica para creadores y marcas que convierten audiencia en negocio.',
     columns: [
       {
-        title: 'Servicios',
+        title: 'Planes',
         links: [
-          { label: 'Edición de Contenido Corto', href: '#servicios' },
-          { label: 'Producción de Contenido Largo', href: '#servicios' },
-          { label: 'Consultoría y Mejora de Marca', href: '#transformacion' },
-          { label: 'Sistemas de Contenido Orgánico', href: '#resultados' },
+          { label: 'Plan Esencial (Short-Form)', href: '#planes' },
+          { label: 'Plan Escala (Largo + Corto)', href: '#planes' },
+          { label: 'Plan Partner (Célula Full)', href: '#planes' },
+          { label: 'Consultoría de Marca', href: '#transformacion' },
         ],
       },
       {

@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
-import { Geist } from 'next/font/google';
+import { Inter } from 'next/font/google';
 import './globals.css';
 
-const geist = Geist({
+const inter = Inter({
   subsets: ['latin'],
-  variable: '--font-geist',
+  variable: '--font-inter',
   display: 'swap',
   weight: ['400', '500', '600', '700', '800'],
 });
@@ -43,8 +43,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className={`${geist.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col bg-[#09090B] text-[#F5F6FA] font-sans selection:bg-[#2563EB]/40 selection:text-white">
+    <html
+      lang="es"
+      data-theme="light"
+      className={`${inter.variable} h-full antialiased`}
+    >
+      <body className="min-h-full flex flex-col bg-[var(--nv-bg)] text-[var(--nv-ink)] font-sans selection:bg-[#1B64F2]/20 selection:text-[#111111]">
         {children}
       </body>
     </html>

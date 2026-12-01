@@ -1,95 +1,144 @@
 'use client';
 
 import React from 'react';
-import { ArrowUpRight, Clapperboard, Film, Compass, TrendingUp } from 'lucide-react';
-import { NEVERAND_DATA } from '@/data/neverandData';
+import { ArrowRight, Check, Shield, Star, Zap } from 'lucide-react';
+import { NEVERAND_DATA, getWhatsAppUrl, type PricingPlan } from '@/data/neverandData';
 
-interface ServicesSectionProps {
-  onOpenDiagnostic: () => void;
+function PlanIcon({ icon, featured }: { icon: PricingPlan['icon']; featured?: boolean }) {
+  const Icon = icon === 'star' ? Star : icon === 'shield' ? Shield : Zap;
+
+  return (
+    <span
+      className={`inline-flex items-center justify-center w-11 h-11 rounded-[14px] border transition-colors ${
+        featured
+          ? 'bg-[#1B64F2]/12 border-[#1B64F2]/30 text-[var(--nv-accent)]'
+          : icon === 'shield'
+            ? 'bg-[#1B64F2]/8 border-[#1B64F2]/22 text-[var(--nv-accent)]'
+            : 'bg-[var(--nv-bg-studio)] border-[var(--nv-line)] text-[var(--nv-ink-2)]'
+      }`}
+    >
+      <Icon className="w-[18px] h-[18px]" strokeWidth={1.8} />
+    </span>
+  );
 }
 
-const SERVICE_ICONS = [Clapperboard, Film, Compass, TrendingUp];
-
-export function ServicesSection({ onOpenDiagnostic }: ServicesSectionProps) {
-  const { services } = NEVERAND_DATA;
+export function ServicesSection() {
+  const { plans } = NEVERAND_DATA;
 
   return (
     <section
-      id="servicios"
-      className="bg-[#09090B] py-24 sm:py-32 border-t border-white/8"
+      id="planes"
+      className="relative bg-[var(--nv-bg-studio)] py-24 sm:py-32 border-t border-[var(--nv-line)]"
     >
-      <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
-        <div className="max-w-[680px] mx-auto text-center">
-          <p className="text-[12px] font-medium uppercase tracking-[0.12em] text-[#60A5FA]">
-            Qué hacemos
+      <div className="max-w-7xl mx-auto px-5 sm:px-8">
+        <div className="max-w-[680px]">
+          <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[var(--nv-accent)]">
+            {plans.label}
           </p>
-          <h2 className="mt-4 text-[32px] sm:text-[46px] lg:text-[52px] font-semibold tracking-[-0.045em] leading-[1.04] text-[#F5F6FA] text-balance">
-            Donde los creadores que ya ganan escalan más rápido.
+          <h2 className="mt-3.5 text-[34px] sm:text-[44px] lg:text-[50px] font-bold tracking-[-0.032em] leading-[1.06] text-[var(--nv-ink)] text-balance">
+            {plans.title}
           </h2>
-          <p className="mt-5 text-[16px] font-normal leading-[1.6] text-[#A1A6B4]">
-            {services.subtitle}
+          <p className="mt-4 max-w-xl text-[15.5px] sm:text-[16.5px] font-normal leading-[1.6] text-[var(--nv-ink-2)]">
+            {plans.subtitle}
           </p>
         </div>
 
-        {/* 4 tarjetas ordenadas en una sola fila en escritorio con bordes 1px de bajo contraste */}
-        <div className="mt-14 sm:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {services.items.map((service, idx) => {
-            const Icon = SERVICE_ICONS[idx % SERVICE_ICONS.length];
+        {/* Retícula de 3 planes sin precios */}
+        <div className="mt-14 sm:mt-16 grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+          {plans.items.map((plan) => {
+            const isFeatured = Boolean(plan.recommended);
+            const whatsappHref = getWhatsAppUrl(
+              `Hola Neverand Agency, quiero información sobre el plan ${plan.name}.`
+            );
+
             return (
               <article
-                key={service.id}
-                className="group relative overflow-hidden rounded-[18px] border border-white/8 hover:border-[#3B82F6]/35 bg-[#0F1015] hover:bg-[#111218] transition-colors duration-200 p-6 xl:p-7 flex flex-col justify-between"
+                key={plan.id}
+                className={`relative rounded-[26px] p-7 sm:p-8 flex flex-col transition-colors duration-200 ${
+                  isFeatured
+                    ? 'bg-[var(--nv-card)] border border-[#1B64F2]/75 shadow-[0_24px_60px_-24px_rgba(27,100,242,0.22)]'
+                    : 'bg-[var(--nv-card)] border border-[var(--nv-line)] hover:border-[var(--nv-line-strong)] shadow-[0_2px_12px_-6px_rgba(17,17,17,0.04)]'
+                }`}
               >
-                {/* Hilo superior azul ultradelgado que ilumina suavemente al interactuar */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#3B82F6]/55 to-transparent opacity-35 group-hover:opacity-100 transition-opacity duration-200"
-                />
+                {isFeatured && plan.recommendedLabel && (
+                  <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#1B64F2] px-4 py-1 text-[10.5px] font-bold uppercase tracking-[0.12em] text-white shadow-[0_6px_20px_rgba(27,100,242,0.38)]">
+                    {plan.recommendedLabel}
+                  </span>
+                )}
+
+                {isFeatured && (
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-[#60A5FA] to-transparent"
+                  />
+                )}
 
                 <div>
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl border border-white/10 group-hover:border-[#3B82F6]/40 bg-[#111218] text-[#60A5FA] transition-colors duration-200">
-                      <Icon className="w-4 h-4" strokeWidth={1.75} />
-                    </span>
-                    <span className="text-[12px] font-medium text-[#717787] tabular-nums">
-                      0{idx + 1}
-                    </span>
-                  </div>
+                  <PlanIcon icon={plan.icon} featured={isFeatured} />
 
-                  <h3 className="mt-6 text-[19px] xl:text-[20px] font-semibold tracking-[-0.03em] leading-[1.2] text-[#F5F6FA]">
-                    {service.title}
+                  <h3 className="mt-5 text-[24px] font-bold tracking-[-0.025em] text-[var(--nv-ink)]">
+                    {plan.name}
                   </h3>
-
-                  <p className="mt-3 text-[14px] font-normal leading-[1.6] text-[#A1A6B4]">
-                    {service.description}
+                  <p className="mt-2 text-[14px] leading-[1.55] text-[var(--nv-ink-2)] min-h-[42px]">
+                    {plan.tagline}
                   </p>
 
-                  <ul className="mt-6 space-y-2 border-t border-white/6 pt-5">
-                    {service.deliverables.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-center gap-2.5 text-[13px] text-[#D4D8E4]"
-                      >
-                        <span
-                          aria-hidden="true"
-                          className="w-1 h-1 rounded-full bg-[#3B82F6] shrink-0"
-                        />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  {/* Botón CTA píldora directo a WhatsApp */}
+                  <a
+                    href={whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`group mt-6 w-full inline-flex items-center justify-center gap-2 rounded-full px-5 py-3.5 text-[14px] font-medium tracking-[-0.01em] transition-all duration-200 ${
+                      isFeatured
+                        ? 'bg-[#1B64F2] hover:bg-[#1550C4] text-white shadow-[0_10px_26px_-8px_rgba(27,100,242,0.45)]'
+                        : 'bg-white hover:bg-[var(--nv-bg-studio)] border border-[var(--nv-line-strong)] hover:border-[#9CA3AF] text-[var(--nv-ink)]'
+                    }`}
+                  >
+                    <span>{plan.ctaLabel}</span>
+                    {(isFeatured || plan.icon === 'shield') && (
+                      <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                    )}
+                  </a>
                 </div>
 
-                <div className="mt-7 pt-2">
-                  <button
-                    type="button"
-                    onClick={onOpenDiagnostic}
-                    className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#A1A6B4] group-hover:text-[#60A5FA] transition-colors cursor-pointer"
-                  >
-                    <span>Consultar disponibilidad</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </button>
-                </div>
+                <ul className="mt-7 pt-6 border-t border-[var(--nv-line)] space-y-3.5 flex-1">
+                  {plan.features.map((feature) => (
+                    <li
+                      key={feature.text}
+                      className={`flex items-start gap-3 text-[13.5px] leading-[1.45] ${
+                        feature.included
+                          ? 'text-[var(--nv-ink-soft)]'
+                          : 'text-[var(--nv-ink-3)] opacity-45'
+                      }`}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className={`mt-0.5 w-[18px] h-[18px] rounded-full shrink-0 inline-flex items-center justify-center ${
+                          feature.included
+                            ? 'bg-[#1B64F2]/12 text-[var(--nv-accent)]'
+                            : 'bg-[var(--nv-tile)] text-[var(--nv-ink-3)]'
+                        }`}
+                      >
+                        <Check className="w-2.5 h-2.5" strokeWidth={3} />
+                      </span>
+
+                      <span className="flex flex-wrap items-center gap-1.5">
+                        <span>{feature.text}</span>
+                        {feature.badge && (
+                          <span
+                            className={`inline-flex items-center rounded-full px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-[0.06em] leading-none ${
+                              feature.badgeStyle === 'solid'
+                                ? 'bg-[#1B64F2] text-white'
+                                : 'bg-[#1B64F2]/12 border border-[#1B64F2]/25 text-[var(--nv-accent)]'
+                            }`}
+                          >
+                            {feature.badge}
+                          </span>
+                        )}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
               </article>
             );
           })}

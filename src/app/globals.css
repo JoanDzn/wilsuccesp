@@ -1,41 +1,61 @@
 @import "tailwindcss";
 
 :root {
-  /* Neverand Agency — Sistema Editorial Obsidian Black + Electric Royal Blue */
-  --nv-bg: #09090b;
-  --nv-bg-elevated: #0f1015;
-  --nv-card: #111218;
-  --nv-card-hover: #161822;
-  --nv-tile: #191b24;
+  /* Neverand Agency — Sistema Visual Minimalista Tech Premium (Studio White + #1B64F2) */
+  color-scheme: light;
+  --nv-bg: #ffffff;
+  --nv-bg-studio: #f4f6f9;
+  --nv-bg-mist: #eceff4;
+  --nv-bg-elevated: #f8fafc;
+  --nv-card: #ffffff;
+  --nv-card-hover: #f4f6f9;
+  --nv-tile: #f1f4f8;
   --nv-midnight: #0c1324;
 
-  --nv-ink: #f5f6fa;
-  --nv-ink-2: #a1a6b4;
-  --nv-ink-3: #717787;
+  --nv-ink: #111111;
+  --nv-ink-soft: #1f2937;
+  --nv-ink-2: #4b5563;
+  --nv-ink-3: #6b7280;
 
-  --nv-line: rgba(255, 255, 255, 0.08);
-  --nv-line-strong: rgba(255, 255, 255, 0.14);
+  --nv-line: #e2e8f0;
+  --nv-line-strong: #d1d5db;
+  --nv-surface-ghost-hover: rgba(17, 17, 17, 0.04);
 
-  /* Acento Azul Eléctrico / Cobalto Neverand */
-  --nv-accent: #2563eb;
-  --nv-accent-hover: #3b82f6;
-  --nv-accent-mid: #1d4ed8;
-  --nv-accent-bright: #38bdf8;
+  /* Acento Azul Eléctrico Exclusivo para CTAs y micro-detalles */
+  --nv-accent: #1b64f2;
+  --nv-accent-hover: #1550c4;
+  --nv-accent-mid: #1550c4;
+  --nv-accent-bright: #3b82f6;
   --nv-accent-light: #60a5fa;
+  --nv-accent-text: #1b64f2;
   --nv-accent-soft: #93c5fd;
-  --nv-accent-border: #1d4ed8;
-  --nv-accent-shadow: #1e3a8a;
-  --nv-accent-tint: rgba(37, 99, 235, 0.14);
-  --nv-accent-tint-border: rgba(96, 165, 250, 0.3);
+  --nv-accent-border: #1550c4;
+  --nv-accent-shadow: #0f3a96;
+  --nv-accent-tint: rgba(27, 100, 242, 0.08);
+  --nv-accent-tint-border: rgba(27, 100, 242, 0.24);
 
-  /* Señal comparativa "Antes" */
-  --nv-danger: #f87171;
-  --nv-danger-bg: rgba(239, 68, 68, 0.12);
-  --nv-danger-border: rgba(248, 113, 113, 0.3);
+  /* Navbar flotante y atmósferas de estudio */
+  --nv-nav-pill-bg: rgba(255, 255, 255, 0.88);
+  --nv-nav-pill-border: rgba(209, 213, 219, 0.78);
+  --nv-nav-pill-shadow: 0 14px 36px -14px rgba(17, 17, 17, 0.1);
+  --nv-card-shadow: 0 12px 30px -16px rgba(17, 17, 17, 0.08);
+  --nv-frame-shadow: 0 24px 60px -22px rgba(17, 17, 17, 0.12);
+  --nv-hero-studio: radial-gradient(
+    ellipse 78% 68% at 50% 34%,
+    #ffffff 0%,
+    #f7f9fc 54%,
+    #eef1f6 100%
+  );
+  --nv-scroll-thumb: #cbd5e1;
+
+  /* Señal comparativa */
+  --nv-danger: #dc2626;
+  --nv-danger-bg: rgba(239, 68, 68, 0.1);
+  --nv-danger-border: rgba(239, 68, 68, 0.25);
 }
 
 @theme inline {
-  --font-sans: var(--font-geist), "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --color-nv-bg: var(--nv-bg);
   --color-nv-card: var(--nv-card);
   --color-nv-tile: var(--nv-tile);
@@ -59,17 +79,26 @@ html {
   -moz-osx-font-smoothing: grayscale;
 }
 
+section[id] {
+  scroll-margin-top: 84px;
+}
+
 body {
   background-color: var(--nv-bg);
   color: var(--nv-ink);
-  font-family: var(--font-geist), "Geist", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   overflow-x: hidden;
-  caret-color: var(--nv-accent-light);
+  caret-color: var(--nv-accent);
+}
+
+/* Convierte el monograma blanco transparente en negro carbón puro en tema claro */
+html[data-theme="light"] .nv-logo-mark {
+  filter: brightness(0);
 }
 
 ::selection {
-  background-color: rgba(37, 99, 235, 0.38);
-  color: #ffffff;
+  background-color: rgba(27, 100, 242, 0.18);
+  color: #111111;
 }
 
 ::-webkit-scrollbar {
@@ -78,16 +107,16 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--nv-bg);
+  background: var(--nv-bg-studio);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #272935;
+  background: var(--nv-scroll-thumb);
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #3b82f6;
+  background: var(--nv-accent);
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -99,69 +128,41 @@ body {
   scrollbar-width: none;
 }
 
-/* Píldora de sección con gradiente radial azul eléctrico */
-.nv-section-pill {
-  background: radial-gradient(120% 160% at 50% 0%, #3b82f6 0%, #2563eb 50%, #1e3a8a 100%);
-  border: 1px solid rgba(147, 197, 253, 0.3);
-  box-shadow: 0 4px 18px rgba(37, 99, 235, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-  color: #ffffff;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  border-radius: 10px;
-  padding: 8px 15px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-/* Botón CTA principal táctil 3D en Azul Cobalto/Eléctrico */
+/* Botón CTA principal táctil 3D en Azul Eléctrico (usado en bloque oscuro final) */
 .nv-cta-3d {
   background-color: var(--nv-accent);
   color: #ffffff;
   border: 1px solid var(--nv-accent-border);
-  box-shadow: 0 5px 0 0 var(--nv-accent-shadow), 0 12px 28px -8px rgba(37, 99, 235, 0.45);
+  box-shadow: 0 5px 0 0 var(--nv-accent-shadow), 0 14px 30px -8px rgba(27, 100, 242, 0.45);
   transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.2s ease;
 }
 
 .nv-cta-3d:hover {
   background-color: var(--nv-accent-hover);
   transform: translateY(-1px);
-  box-shadow: 0 6px 0 0 var(--nv-accent-shadow), 0 16px 34px -8px rgba(59, 130, 246, 0.55);
+  box-shadow: 0 6px 0 0 var(--nv-accent-shadow), 0 18px 36px -8px rgba(27, 100, 242, 0.55);
 }
 
 .nv-cta-3d:active {
   transform: translateY(3px);
-  box-shadow: 0 2px 0 0 var(--nv-accent-shadow), 0 4px 12px -4px rgba(37, 99, 235, 0.35);
+  box-shadow: 0 2px 0 0 var(--nv-accent-shadow), 0 4px 12px -4px rgba(27, 100, 242, 0.35);
 }
 
-.nv-cta-3d-sm {
-  background-color: var(--nv-accent);
-  color: #ffffff;
-  border: 1px solid var(--nv-accent-border);
-  box-shadow: 0 3px 0 0 var(--nv-accent-shadow);
-  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.2s ease;
+@media (min-width: 768px) {
+  .nv-edge-fade-mask {
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  }
 }
 
-.nv-cta-3d-sm:hover {
-  background-color: var(--nv-accent-hover);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 0 0 var(--nv-accent-shadow);
-}
-
-.nv-cta-3d-sm:active {
-  transform: translateY(2px);
-  box-shadow: 0 1px 0 0 var(--nv-accent-shadow);
-}
-
-.nv-edge-fade-mask {
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+/* Integración orgánica sin bordes visibles del render 3D sobre el fondo de estudio */
+.nv-studio-asset-mask {
+  -webkit-mask-image: radial-gradient(ellipse 88% 86% at 52% 52%, #000 66%, transparent 100%);
+  mask-image: radial-gradient(ellipse 88% 86% at 52% 52%, #000 66%, transparent 100%);
 }
 
 :focus-visible {
-  outline: 2px solid var(--nv-accent-light);
+  outline: 2px solid var(--nv-accent);
   outline-offset: 2px;
 }
 
@@ -169,90 +170,11 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-@keyframes nvPulseBorder {
-  0%, 100% {
-    stroke-opacity: 0.4;
-  }
-  50% {
-    stroke-opacity: 1;
-  }
-}
-
-.nv-pulse-stroke {
-  animation: nvPulseBorder 2.6s ease-in-out infinite;
-}
-
-/* Animación de entrada de Neverand — Apertura de lente editorial */
-@keyframes nvEnterBeam {
+/* Micro-animaciones sutiles de entrada escalonada (0.5s fade-up) */
+@keyframes nvEnterNav {
   0% {
     opacity: 0;
-    transform: scaleX(0);
-  }
-  45% {
-    opacity: 0.95;
-    transform: scaleX(1);
-  }
-  100% {
-    opacity: 0.32;
-    transform: scaleX(1);
-  }
-}
-
-@keyframes nvEnterGlow {
-  0% {
-    opacity: 0;
-    transform: scale(0.76);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes nvDrawSilk {
-  0% {
-    stroke-dashoffset: 1850;
-    opacity: 0;
-  }
-  20% {
-    opacity: 1;
-  }
-  100% {
-    stroke-dashoffset: 0;
-    opacity: 1;
-  }
-}
-
-@keyframes nvEnterLogo {
-  0% {
-    opacity: 0;
-    transform: translateY(-8px) scale(0.86);
-    filter: blur(6px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    filter: blur(0);
-  }
-}
-
-@keyframes nvEnterHero {
-  0% {
-    opacity: 0;
-    transform: translateY(26px) scale(0.985);
-    filter: blur(8px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    filter: blur(0);
-  }
-}
-
-@keyframes nvEnterUp {
-  0% {
-    opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(-10px);
   }
   100% {
     opacity: 1;
@@ -260,14 +182,25 @@ body {
   }
 }
 
-@keyframes nvEnterLine {
+@keyframes nvFadeUp {
   0% {
     opacity: 0;
-    transform: scaleX(0);
+    transform: translateY(16px);
   }
   100% {
     opacity: 1;
-    transform: scaleX(1);
+    transform: translateY(0);
+  }
+}
+
+@keyframes nvMountainReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.975);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }
 
@@ -280,57 +213,81 @@ body {
   }
 }
 
-.nv-enter-beam {
-  transform-origin: center;
-  animation: nvEnterBeam 850ms cubic-bezier(0.16, 1, 0.3, 1) both;
+@keyframes nvRevealTitle {
+  0% {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
-.nv-enter-glow {
-  transform-origin: top center;
-  animation: nvEnterGlow 950ms cubic-bezier(0.16, 1, 0.3, 1) both;
+@keyframes nvRevealCta {
+  0% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.nv-draw-silk {
-  stroke-dasharray: 1850;
-  stroke-dashoffset: 0;
-  animation: nvDrawSilk 1150ms cubic-bezier(0.16, 1, 0.3, 1) var(--nv-delay, 80ms) both;
+.nv-reveal-title {
+  animation: nvRevealTitle 1050ms cubic-bezier(0.16, 1, 0.3, 1) var(--nv-delay, 150ms) both;
 }
 
-.nv-enter-logo {
-  animation: nvEnterLogo 600ms cubic-bezier(0.16, 1, 0.3, 1) 40ms both;
+.nv-reveal-cta {
+  animation: nvRevealCta 500ms cubic-bezier(0.16, 1, 0.3, 1) var(--nv-cta-delay, 1000ms) both;
 }
 
-.nv-enter-hero {
-  animation: nvEnterHero 700ms cubic-bezier(0.16, 1, 0.3, 1) var(--nv-delay, 160ms) both;
+.nv-enter-nav {
+  animation: nvEnterNav 500ms cubic-bezier(0.16, 1, 0.3, 1) 0ms both;
 }
 
 .nv-enter-up {
-  animation: nvEnterUp 620ms cubic-bezier(0.16, 1, 0.3, 1) var(--nv-delay, 0ms) both;
+  animation: nvFadeUp 500ms cubic-bezier(0.16, 1, 0.3, 1) var(--nv-delay, 0ms) both;
 }
 
-.nv-enter-line {
-  transform-origin: center;
-  animation: nvEnterLine 700ms cubic-bezier(0.16, 1, 0.3, 1) var(--nv-delay, 520ms) both;
+.nv-enter-hero {
+  animation: nvFadeUp 520ms cubic-bezier(0.16, 1, 0.3, 1) var(--nv-delay, 90ms) both;
+}
+
+.nv-enter-mountain {
+  animation: nvMountainReveal 650ms cubic-bezier(0.16, 1, 0.3, 1) 160ms both;
+}
+
+@keyframes nvMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.nv-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: nvMarquee var(--nv-marquee-duration, 44s) linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .nv-pulse-stroke {
+  .nv-marquee-track {
     animation: none;
   }
-  .nv-enter-beam,
-  .nv-enter-glow,
-  .nv-draw-silk,
-  .nv-enter-logo,
+  .nv-enter-nav,
   .nv-enter-hero,
   .nv-enter-up,
-  .nv-enter-line {
-    animation: nvEnterFadeOnly 240ms ease-out both;
-    filter: none;
+  .nv-enter-mountain,
+  .nv-reveal-title,
+  .nv-reveal-cta {
+    animation: nvEnterFadeOnly 220ms ease-out both;
     transform: none;
-    stroke-dasharray: none;
-    stroke-dashoffset: 0;
   }
 }
