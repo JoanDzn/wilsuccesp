@@ -1,45 +1,37 @@
 import type { Metadata } from 'next';
-import { Inter, Poppins } from 'next/font/google';
+import { Geist } from 'next/font/google';
 import './globals.css';
-import { ThemeProvider } from '@/components/ui/ThemeProvider';
 
-const inter = Inter({
+const geist = Geist({
   subsets: ['latin'],
-  variable: '--font-sans',
+  variable: '--font-geist',
   display: 'swap',
-  weight: ['300', '400', '500', '600', '700', '800'],
-});
-
-const poppins = Poppins({
-  subsets: ['latin'],
-  variable: '--font-poppins',
-  display: 'swap',
-  weight: ['400', '600', '700'],
+  weight: ['400', '500', '600', '700', '800'],
 });
 
 export const metadata: Metadata = {
-  title: 'Wilsuccesp (Wilson Alvarado) | Diseñador Visual & Editor de Video Senior',
+  title: 'Neverand Agency | Marketing Digital, Edición de Contenido y Estrategia de Marca',
   description:
-    'Portafolio web de Wilson Alvarado (Wilsuccesp). Diseñador visual y editor de video senior con más de una década de experiencia en producciones audiovisuales, motion graphics y diseño UI/UX de lujo.',
+    'Agencia de marketing digital y producción audiovisual para creadores y marcas líderes como Tino Mossu, Teo Tinivelli, Alekai, Merkadiere, Torete, Izan Alonso y Roger Blanco.',
   keywords: [
-    'Wilson Alvarado',
-    'Wilsuccesp',
-    'Editor de Video Senior',
-    'Diseñador Visual',
-    'Motion Graphics',
-    'UI/UX Design',
-    'Adobe Premiere Pro',
-    'After Effects',
-    'DaVinci Resolve',
-    'Portafolio Web',
+    'Neverand Agency',
+    'Agencia de Marketing Digital',
+    'Edición de Video para Creadores',
+    'Contenido Corto',
+    'Contenido Largo YouTube',
+    'Consultoría de Marca Personal',
+    'Reels y TikTok',
+    'Estrategia de Contenido Orgánico',
   ],
-  authors: [{ name: 'Wilson Alvarado (Wilsuccesp)' }],
+  authors: [{ name: 'Neverand Agency' }],
+  icons: {
+    icon: '/images/neverand/logo-dark.png',
+  },
   openGraph: {
-    title: 'Wilsuccesp (Wilson Alvarado) | Diseñador Visual & Editor de Video',
+    title: 'Neverand Agency | Tu Departamento de Contenido Orgánico y Marca',
     description:
-      'Producciones audiovisuales cinematográficas, motion graphics y diseño de interfaces inspiradas en marcas tecnológicas de lujo.',
-    url: 'https://wilsuccesp.com',
-    siteName: 'Wilsuccesp Portfolio',
+      'Instalamos tu equipo de editores, estrategia de contenido largo y corto y consultoría de marca para escalar tu audiencia y facturación orgánica.',
+    siteName: 'Neverand Agency',
     locale: 'es_ES',
     type: 'website',
   },
@@ -51,16 +43,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="es"
-      className={`dark ${inter.variable} ${poppins.variable} h-full antialiased`}
-      suppressHydrationWarning
-    >
-      <body
-        className="min-h-full flex flex-col font-sans selection:bg-[#2D726D]/30 selection:text-[#F4F1EA]"
-        suppressHydrationWarning
-      >
-        <ThemeProvider>{children}</ThemeProvider>
+    <html lang="es" className={`${geist.variable} h-full antialiased`}>
+      <body className="min-h-full flex flex-col bg-[#09090B] text-[#F5F6FA] font-sans selection:bg-[#2563EB]/40 selection:text-white">
+        {children}
       </body>
     </html>
   );

@@ -1,57 +1,44 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Header } from '@/components/header/Header';
-import { HeroSection } from '@/components/sections/HeroSection';
-import { ExperienceSection } from '@/components/sections/ExperienceSection';
-import { SkillsSection } from '@/components/sections/SkillsSection';
-import { ProjectsSection } from '@/components/sections/ProjectsSection';
-import { TestimonialsSection } from '@/components/sections/TestimonialsSection';
-import { BlogSection } from '@/components/sections/BlogSection';
-import { FaqSection } from '@/components/sections/FaqSection';
-import { ContactSection } from '@/components/sections/ContactModal';
-import { Footer } from '@/components/footer/Footer';
+import { Header } from '@/components/neverand/Header';
+import { HeroSection } from '@/components/neverand/HeroSection';
+import { ManifestoSection } from '@/components/neverand/ManifestoSection';
+import { MechanismSection } from '@/components/neverand/MechanismSection';
+import { ServicesSection } from '@/components/neverand/ServicesSection';
+import { BeforeAfterSection } from '@/components/neverand/BeforeAfterSection';
+import { MetricsSection } from '@/components/neverand/MetricsSection';
+import { TestimonialsSection } from '@/components/neverand/TestimonialsSection';
+import { FinalCtaAndFooter } from '@/components/neverand/FinalCtaAndFooter';
+import { DiagnosticModal } from '@/components/neverand/DiagnosticModal';
 
 export default function HomePage() {
-  const [contactModalOpen, setContactModalOpen] = useState(false);
+  const [diagnosticOpen, setDiagnosticOpen] = useState(false);
 
   return (
-    <div className="min-h-screen flex flex-col bg-bg-dark text-text-main selection:bg-[#2D726D]/40 selection:text-[#F4F1EA]">
-      {/* Navegación Principal del Portafolio */}
-      <Header onOpenContact={() => setContactModalOpen(true)} />
+    <div className="min-h-screen flex flex-col bg-[#09090B] text-[#F5F6FA]">
+      <Header />
 
-      {/* Contenido Principal con Semántica HTML WCAG 2.1 AA */}
-      <main className="flex-1 overflow-x-hidden">
-        {/* Presentación Principal (Hero) */}
-        <HeroSection />
-
-        {/* Estudios de Caso de Proyectos Destacados */}
-        <ProjectsSection />
-
-        {/* Experiencia Profesional y Métricas Clave de Logros */}
-        <ExperienceSection />
-
-        {/* Cuadrícula Minimalista de Habilidades Técnicas */}
-        <SkillsSection />
-
-        {/* Testimonios de Clientes y Logos de Marcas */}
+      <main className="flex-1">
+        <HeroSection onOpenDiagnostic={() => setDiagnosticOpen(true)} />
+        <ManifestoSection />
+        {/* Módulo conservado intacto: El Mecanismo */}
+        <MechanismSection />
+        <ServicesSection onOpenDiagnostic={() => setDiagnosticOpen(true)} />
+        {/* Módulo conservado intacto: Paso 1 Comparador Antes / Después */}
+        <BeforeAfterSection />
+        <MetricsSection onOpenDiagnostic={() => setDiagnosticOpen(true)} />
+        {/* Módulo conservado intacto: Carrusel de Creadores Reales */}
         <TestimonialsSection />
-
-        {/* Artículos Creativos y Blog */}
-        <BlogSection />
-
-        {/* Acordeón de Preguntas Frecuentes */}
-        <FaqSection />
-
-        {/* Sección Principal de Contacto y Formulario */}
-        <ContactSection
-          isOpen={contactModalOpen}
-          onClose={() => setContactModalOpen(false)}
-        />
       </main>
 
-      {/* Pie de Página */}
-      <Footer />
+      {/* Bloque #aplicar conservado intacto + Footer minimalista */}
+      <FinalCtaAndFooter onOpenDiagnostic={() => setDiagnosticOpen(true)} />
+
+      <DiagnosticModal
+        isOpen={diagnosticOpen}
+        onClose={() => setDiagnosticOpen(false)}
+      />
     </div>
   );
 }

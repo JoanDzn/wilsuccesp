@@ -1,116 +1,50 @@
 @import "tailwindcss";
 
 :root {
-  /* Modo Oscuro por defecto (Midnight Slate / Obsidian Luxury - Azul noche profundo #0e161f y beige #F4F1EA) */
-  --bg-color: #0e161f;
-  --bg-elevated: #16202c;
-  --bg-card: rgba(22, 32, 44, 0.7);
-  --bg-card-hover: rgba(28, 40, 56, 0.85);
-  --bg-tag: #1c2836;
-  --bg-tag-hover: #243446;
-  --border-color: rgba(255, 255, 255, 0.08);
-  --border-hover: rgba(45, 114, 109, 0.4);
+  /* Neverand Agency — Sistema Editorial Obsidian Black + Electric Royal Blue */
+  --nv-bg: #09090b;
+  --nv-bg-elevated: #0f1015;
+  --nv-card: #111218;
+  --nv-card-hover: #161822;
+  --nv-tile: #191b24;
+  --nv-midnight: #0c1324;
 
-  --text-main: #f4f1ea;
-  --text-muted: #a1a3a8;
-  --text-subtle: #6b6e78;
+  --nv-ink: #f5f6fa;
+  --nv-ink-2: #a1a6b4;
+  --nv-ink-3: #717787;
 
-  --accent-teal: #2d726d;
-  --accent-teal-hover: #388d87;
-  --accent-teal-light: #49b5ae;
-  --accent-gold: #e2a868;
+  --nv-line: rgba(255, 255, 255, 0.08);
+  --nv-line-strong: rgba(255, 255, 255, 0.14);
 
-  --glass-border: rgba(244, 241, 234, 0.1);
-  --glass-bg: rgba(18, 18, 18, 0.75);
-}
+  /* Acento Azul Eléctrico / Cobalto Neverand */
+  --nv-accent: #2563eb;
+  --nv-accent-hover: #3b82f6;
+  --nv-accent-mid: #1d4ed8;
+  --nv-accent-bright: #38bdf8;
+  --nv-accent-light: #60a5fa;
+  --nv-accent-soft: #93c5fd;
+  --nv-accent-border: #1d4ed8;
+  --nv-accent-shadow: #1e3a8a;
+  --nv-accent-tint: rgba(37, 99, 235, 0.14);
+  --nv-accent-tint-border: rgba(96, 165, 250, 0.3);
 
-.light {
-  /* Modo Claro - Alta Legibilidad WCAG 2.1 AA */
-  --bg-color: #f6f5f2;
-  --bg-elevated: #ffffff;
-  --bg-card: rgba(255, 255, 255, 0.85);
-  --bg-card-hover: rgba(255, 255, 255, 1);
-  --bg-tag: #e8e6e1;
-  --bg-tag-hover: #dedbd4;
-  --border-color: rgba(18, 18, 18, 0.1);
-  --border-hover: rgba(45, 114, 109, 0.5);
-
-  --text-main: #121212;
-  --text-muted: #4a4b50;
-  --text-subtle: #73757d;
-
-  --accent-teal: #1f5652;
-  --accent-teal-hover: #2d726d;
-  --accent-teal-light: #286964;
-  --accent-gold: #b3732b;
-
-  --glass-border: rgba(18, 18, 18, 0.1);
-  --glass-bg: rgba(246, 245, 242, 0.8);
-}
-
-/* Adaptación automática perfecta para el Modo Claro en todos los componentes */
-.light [class*="text-[#F4F1EA]"]:not(.text-transparent),
-.light [class*="text-[#f4f1ea]"]:not(.text-transparent) {
-  color: var(--text-main) !important;
-}
-
-.light [class*="bg-[#F4F1EA]"],
-.light [class*="bg-[#f4f1ea]"] {
-  background-color: var(--text-main) !important;
-}
-
-.light [class*="text-[#a1a3a8]"] {
-  color: var(--text-muted) !important;
-}
-
-.light [class*="text-[#6b6e78]"] {
-  color: var(--text-subtle) !important;
-}
-
-.light [class*="bg-[#16171c]"],
-.light [class*="bg-[#1a1b20]"] {
-  background-color: var(--bg-card) !important;
-}
-
-.light [class*="bg-[#121317]"],
-.light [class*="bg-[#0e0f12]"] {
-  background-color: rgba(246, 245, 242, 0.98) !important;
-}
-
-.light [class*="bg-[#1e2026]"] {
-  background-color: var(--bg-tag) !important;
-}
-
-.light [class*="bg-white/5"] {
-  background-color: rgba(18, 18, 18, 0.05) !important;
-}
-
-.light [class*="bg-white/10"] {
-  background-color: rgba(18, 18, 18, 0.08) !important;
-}
-
-.light [class*="border-white/10"],
-.light [class*="border-white/5"],
-.light [class*="border-white/15"],
-.light [class*="border-white/20"] {
-  border-color: var(--border-color) !important;
+  /* Señal comparativa "Antes" */
+  --nv-danger: #f87171;
+  --nv-danger-bg: rgba(239, 68, 68, 0.12);
+  --nv-danger-border: rgba(248, 113, 113, 0.3);
 }
 
 @theme inline {
-  --color-bg-dark: var(--bg-color);
-  --color-bg-elevated: var(--bg-elevated);
-  --color-bg-card: var(--bg-card);
-  --color-bg-tag: var(--bg-tag);
-  --color-border-subtle: var(--border-color);
-  --color-text-main: var(--text-main);
-  --color-text-muted: var(--text-muted);
-  --color-text-subtle: var(--text-subtle);
-  --color-main: var(--text-main);
-  --color-muted: var(--text-muted);
-  --color-subtle: var(--text-subtle);
-  --color-accent: var(--accent-teal);
-  --color-accent-light: var(--accent-teal-light);
-  --color-accent-gold: var(--accent-gold);
+  --font-sans: var(--font-geist), "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-nv-bg: var(--nv-bg);
+  --color-nv-card: var(--nv-card);
+  --color-nv-tile: var(--nv-tile);
+  --color-nv-ink: var(--nv-ink);
+  --color-nv-ink-2: var(--nv-ink-2);
+  --color-nv-ink-3: var(--nv-ink-3);
+  --color-nv-line: var(--nv-line);
+  --color-nv-accent: var(--nv-accent);
+  --color-nv-accent-light: var(--nv-accent-light);
 }
 
 * {
@@ -119,77 +53,284 @@
 
 html {
   scroll-behavior: smooth;
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  background-color: var(--nv-bg);
+  color: var(--nv-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  background-color: var(--bg-color);
-  color: var(--text-main);
-  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--nv-bg);
+  color: var(--nv-ink);
+  font-family: var(--font-geist), "Geist", -apple-system, BlinkMacSystemFont, sans-serif;
   overflow-x: hidden;
-  transition: background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  caret-color: var(--nv-accent-light);
 }
 
-/* Efectos Glassmorphism de Lujo */
-.glass-header {
-  background: var(--glass-bg);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--border-color);
-}
-
-.glass-card {
-  background: var(--bg-card);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid var(--border-color);
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.glass-card:hover {
-  background: var(--bg-card-hover);
-  border-color: var(--border-hover);
-  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5), 0 0 25px -5px rgba(45, 114, 109, 0.15);
-}
-
-/* Selección de texto premium */
 ::selection {
-  background: rgba(45, 114, 109, 0.3);
-  color: var(--text-main);
+  background-color: rgba(37, 99, 235, 0.38);
+  color: #ffffff;
 }
 
-/* Accesibilidad WCAG 2.1 AA - Indicador de foco visible de alto contraste */
-:focus-visible {
-  outline: 2px solid var(--accent-teal-light);
-  outline-offset: 3px;
-}
-
-/* Barra de desplazamiento personalizada */
 ::-webkit-scrollbar {
   width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bg-color);
+  background: var(--nv-bg);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--border-color);
-  border-radius: 9999px;
+  background: #272935;
+  border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--accent-teal);
+  background: #3b82f6;
 }
 
-/* Ocultar el indicador de desarrollo "N" de Next.js en la esquina inferior izquierda */
-nextjs-portal,
-[data-nextjs-toast],
-[data-nextjs-dialog-overlay],
-[data-nextjs-toast-wrapper],
-#next-logo {
-  display: none !important;
-  pointer-events: none !important;
-  visibility: hidden !important;
-  opacity: 0 !important;
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Píldora de sección con gradiente radial azul eléctrico */
+.nv-section-pill {
+  background: radial-gradient(120% 160% at 50% 0%, #3b82f6 0%, #2563eb 50%, #1e3a8a 100%);
+  border: 1px solid rgba(147, 197, 253, 0.3);
+  box-shadow: 0 4px 18px rgba(37, 99, 235, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 10px;
+  padding: 8px 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Botón CTA principal táctil 3D en Azul Cobalto/Eléctrico */
+.nv-cta-3d {
+  background-color: var(--nv-accent);
+  color: #ffffff;
+  border: 1px solid var(--nv-accent-border);
+  box-shadow: 0 5px 0 0 var(--nv-accent-shadow), 0 12px 28px -8px rgba(37, 99, 235, 0.45);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.2s ease;
+}
+
+.nv-cta-3d:hover {
+  background-color: var(--nv-accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 0 0 var(--nv-accent-shadow), 0 16px 34px -8px rgba(59, 130, 246, 0.55);
+}
+
+.nv-cta-3d:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 0 var(--nv-accent-shadow), 0 4px 12px -4px rgba(37, 99, 235, 0.35);
+}
+
+.nv-cta-3d-sm {
+  background-color: var(--nv-accent);
+  color: #ffffff;
+  border: 1px solid var(--nv-accent-border);
+  box-shadow: 0 3px 0 0 var(--nv-accent-shadow);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.2s ease;
+}
+
+.nv-cta-3d-sm:hover {
+  background-color: var(--nv-accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 0 var(--nv-accent-shadow);
+}
+
+.nv-cta-3d-sm:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 0 var(--nv-accent-shadow);
+}
+
+.nv-edge-fade-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+}
+
+:focus-visible {
+  outline: 2px solid var(--nv-accent-light);
+  outline-offset: 2px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes nvPulseBorder {
+  0%, 100% {
+    stroke-opacity: 0.4;
+  }
+  50% {
+    stroke-opacity: 1;
+  }
+}
+
+.nv-pulse-stroke {
+  animation: nvPulseBorder 2.6s ease-in-out infinite;
+}
+
+/* Animación de entrada de Neverand — Apertura de lente editorial */
+@keyframes nvEnterBeam {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  45% {
+    opacity: 0.95;
+    transform: scaleX(1);
+  }
+  100% {
+    opacity: 0.32;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes nvEnterGlow {
+  0% {
+    opacity: 0;
+    transform: scale(0.76);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes nvDrawSilk {
+  0% {
+    stroke-dashoffset: 1850;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes nvEnterLogo {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.86);
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes nvEnterHero {
+  0% {
+    opacity: 0;
+    transform: translateY(26px) scale(0.985);
+    filter: blur(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes nvEnterUp {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes nvEnterLine {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes nvEnterFadeOnly {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.nv-enter-beam {
+  transform-origin: center;
+  animation: nvEnterBeam 850ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.nv-enter-glow {
+  transform-origin: top center;
+  animation: nvEnterGlow 950ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.nv-draw-silk {
+  stroke-dasharray: 1850;
+  stroke-dashoffset: 0;
+  animation: nvDrawSilk 1150ms cubic-bezier(0.16, 1, 0.3, 1) var(--nv-delay, 80ms) both;
+}
+
+.nv-enter-logo {
+  animation: nvEnterLogo 600ms cubic-bezier(0.16, 1, 0.3, 1) 40ms both;
+}
+
+.nv-enter-hero {
+  animation: nvEnterHero 700ms cubic-bezier(0.16, 1, 0.3, 1) var(--nv-delay, 160ms) both;
+}
+
+.nv-enter-up {
+  animation: nvEnterUp 620ms cubic-bezier(0.16, 1, 0.3, 1) var(--nv-delay, 0ms) both;
+}
+
+.nv-enter-line {
+  transform-origin: center;
+  animation: nvEnterLine 700ms cubic-bezier(0.16, 1, 0.3, 1) var(--nv-delay, 520ms) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .nv-pulse-stroke {
+    animation: none;
+  }
+  .nv-enter-beam,
+  .nv-enter-glow,
+  .nv-draw-silk,
+  .nv-enter-logo,
+  .nv-enter-hero,
+  .nv-enter-up,
+  .nv-enter-line {
+    animation: nvEnterFadeOnly 240ms ease-out both;
+    filter: none;
+    transform: none;
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+  }
 }
