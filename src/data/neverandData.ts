@@ -7,7 +7,6 @@ export interface FanCreatorCard {
   imagePosition?: string;
   rotateDeg: number;
   offsetY: number;
-  calloutTop?: string;
 }
 
 export interface MechanismMetric {
@@ -127,7 +126,7 @@ export const NEVERAND_DATA = {
   },
 
   navLinks: [
-    { label: 'Metodología', href: '#manifiesto' },
+    { label: 'El Mecanismo', href: '#sistema' },
     { label: 'Servicios', href: '#servicios' },
     { label: 'Resultados', href: '#resultados' },
     { label: 'Creadores', href: '#casos' },
@@ -252,7 +251,6 @@ export const NEVERAND_DATA = {
         image: '/images/creators/teo-portrait.jpg',
         rotateDeg: -7,
         offsetY: 18,
-        calloutTop: '@teotinivelli',
       },
       {
         id: 'fan-alekai',
@@ -289,7 +287,6 @@ export const NEVERAND_DATA = {
         image: '/images/creators/izan-avatar.jpg',
         rotateDeg: 7,
         offsetY: 18,
-        calloutTop: '@izanalonso1',
       },
       {
         id: 'fan-roger',
@@ -1111,7 +1108,7 @@ export const NEVERAND_DATA = {
       {
         title: 'Agencia',
         links: [
-          { label: 'Metodología', href: '#manifiesto' },
+          { label: 'Inicio', href: '#inicio' },
           { label: 'El Mecanismo', href: '#sistema' },
           { label: 'Antes y Después', href: '#transformacion' },
           { label: 'Creadores', href: '#casos' },

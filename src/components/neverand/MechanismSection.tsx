@@ -61,9 +61,9 @@ export function MechanismSection() {
         </div>
 
         {/* Abanico de los 7 creadores reales */}
-        <div className="mt-14 sm:mt-16 w-full">
+        <div className="mt-12 sm:mt-14 w-full">
           {/* Desktop & Tablet arched fan */}
-          <div className="hidden md:flex items-end justify-center pt-10 pb-8">
+          <div className="hidden md:flex items-end justify-center pt-4 pb-8">
             <div className="flex items-center justify-center -space-x-5 lg:-space-x-6">
               {mechanism.fanCards.map((card, idx) => (
                 <div
@@ -74,12 +74,6 @@ export function MechanismSection() {
                   }}
                   className="group relative w-[124px] h-[124px] lg:w-[162px] lg:h-[162px] shrink-0 transition-transform duration-300 ease-out hover:z-30 hover:-translate-y-3 hover:scale-[1.06]"
                 >
-                  {card.calloutTop && (
-                    <span className="pointer-events-none absolute -top-11 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#111218] border border-white/15 px-3 py-1 text-[12px] font-medium text-[#F5F6FA] shadow-[0_8px_22px_rgba(0,0,0,0.5)]">
-                      {card.calloutTop}
-                    </span>
-                  )}
-
                   <div className="relative w-full h-full rounded-[20px] overflow-hidden border border-white/14 shadow-[0_18px_36px_-10px_rgba(0,0,0,0.75)] bg-[#111218]">
                     <Image
                       src={card.image}

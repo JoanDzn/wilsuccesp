@@ -3,7 +3,6 @@
 import React, { useState } from 'react';
 import { Header } from '@/components/neverand/Header';
 import { HeroSection } from '@/components/neverand/HeroSection';
-import { ManifestoSection } from '@/components/neverand/ManifestoSection';
 import { MechanismSection } from '@/components/neverand/MechanismSection';
 import { ServicesSection } from '@/components/neverand/ServicesSection';
 import { BeforeAfterSection } from '@/components/neverand/BeforeAfterSection';
@@ -21,7 +20,6 @@ export default function HomePage() {
 
       <main className="flex-1">
         <HeroSection onOpenDiagnostic={() => setDiagnosticOpen(true)} />
-        <ManifestoSection />
         {/* Módulo conservado intacto: El Mecanismo */}
         <MechanismSection />
         <ServicesSection onOpenDiagnostic={() => setDiagnosticOpen(true)} />
