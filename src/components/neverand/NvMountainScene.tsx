@@ -770,7 +770,7 @@ export function NvMountainScene({
     );
     visibilityObserver.observe(frontContainer);
 
-    const REVEAL_DURATION_MS = 2600;
+    const REVEAL_DURATION_MS = 3100;
     let revealStartedAt = 0;
     let revealDoneNotified = false;
 
@@ -879,27 +879,36 @@ export function NvMountainScene({
     frontRenderer.render(frontScene, frontCamera);
 
     let rafId = 0;
+    let readyRevealFrameId = 0;
     const readyFrameId = window.requestAnimationFrame((firstTs) => {
       revealStartedAt = firstTs;
       renderSceneAt(firstTs);
-      onReadyRef.current?.();
 
       if (prefersReducedMotion) {
+        onReadyRef.current?.();
         revealDoneNotified = true;
         onRevealCompleteRef.current?.();
         return;
       }
 
-      const loop = (ts: number) => {
+      // Esperar 1 frame adicional garantiza que el compositor GPU ya pintó ambos canvas 3D
+      // antes de desvanecer la pantalla de carga (evita cualquier destello de 1 frame).
+      readyRevealFrameId = window.requestAnimationFrame((secondTs) => {
+        renderSceneAt(secondTs);
+        onReadyRef.current?.();
+
+        const loop = (ts: number) => {
+          rafId = window.requestAnimationFrame(loop);
+          if (!isVisible) return;
+          renderSceneAt(ts);
+        };
         rafId = window.requestAnimationFrame(loop);
-        if (!isVisible) return;
-        renderSceneAt(ts);
-      };
-      rafId = window.requestAnimationFrame(loop);
+      });
     });
 
     return () => {
       window.cancelAnimationFrame(readyFrameId);
+      window.cancelAnimationFrame(readyRevealFrameId);
       window.cancelAnimationFrame(rafId);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('scroll', onScroll);

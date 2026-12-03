@@ -79,11 +79,20 @@ export interface PricingPlan {
   tagline: string;
   price: string;
   period: string;
+  priceNote?: string;
   ctaLabel: string;
   icon: 'zap' | 'star' | 'shield';
   recommended?: boolean;
   recommendedLabel?: string;
   features: PlanFeature[];
+}
+
+export interface PlanMarketGroup {
+  id: string;
+  badge: string;
+  title: string;
+  description: string;
+  items: PricingPlan[];
 }
 
 export interface VideoTestimonial {
@@ -193,7 +202,7 @@ export const NEVERAND_DATA = {
     ],
     credibilityItems: [
       '+18M vistas orgánicas/mes',
-      '7 creadores referentes',
+      '11 creadores referentes',
       'Entregas en 48h',
     ],
     subtitle:
@@ -211,6 +220,10 @@ export const NEVERAND_DATA = {
       'Torete',
       'Izan Alonso',
       'Roger Blanco',
+      'Alejandro Jimenez',
+      'Alejandro Pulido',
+      'Uri Mas',
+      'Alejandro Lobsang',
     ],
   },
 
@@ -227,32 +240,85 @@ export const NEVERAND_DATA = {
     ],
     highlights: [
       {
-        id: 'hl-tino',
-        name: 'Tino Mossu',
-        role: 'Fundador · U del Closer & Factor Studios',
-        avatar: '/images/creators/tino-avatar.jpg',
-        before: 'Escala diaria en YouTube e Instagram:',
-        boldOutcome: 'más de 740K suscriptores y +1M de seguidores',
-        after: 'sosteniendo ritmo cinematográfico en entrevistas largas y clips diarios sin desgaste operativo.',
+        id: 'hl-merka',
+        name: 'Merka',
+        role: 'Estratega de Marca Personal · @merkadiere',
+        avatar: '/images/creators/merka-portrait.jpg',
+        imagePosition: 'object-[62%_24%]',
+        before: '«Trabajar con Neverand elevó por completo la dirección visual de mis vlogs y piezas cortas.',
+        boldOutcome: 'Tienen un criterio limpio, narrativa afilada y obsesión por cada detalle',
+        after: 'que hace que tu marca se vea al nivel del cliente que realmente quieres atraer.»',
       },
       {
         id: 'hl-roger',
         name: 'Roger Blanco',
-        role: 'Emprendedor · E-Commerce & Marca Personal',
+        role: 'Emprendedor · E-Commerce & @rogerblancoo',
         avatar: '/images/creators/roger-portrait.jpg',
         imagePosition: 'object-[48%_46%]',
-        before: 'Posicionamiento orgánico directo a clientes:',
-        boldOutcome: '+38.000 €/mes en demanda orgánica cualificada',
-        after: 'transformando su experiencia empresarial en piezas cortas de alta autoridad y conversión.',
+        before: '«Antes el contenido iba por un lado y el negocio por otro. Con su sistema,',
+        boldOutcome: 'cada pieza transmite autoridad real y trae clientes cualificados cada semana',
+        after: 'sin tener que perder horas revisando ediciones ni persiguiendo freelancers.»',
       },
       {
         id: 'hl-izan',
         name: 'Izan Alonso',
         role: 'Fundador · Agencias Digitales & IA',
         avatar: '/images/creators/izan-avatar.jpg',
-        before: 'Rediseño de packaging, guion y edición en YouTube:',
-        boldOutcome: 'CTR sostenido del 9,2% y sistema largo + corto',
-        after: 'que convierte cada clase larga en decenas de piezas verticales orientadas a captación.',
+        imagePosition: 'object-[38%_24%]',
+        before: '«El salto en packaging, miniaturas y ritmo de edición se notó desde el primer video.',
+        boldOutcome: 'Pasamos de publicar sin estructura a un sistema largo + corto con CTR alto',
+        after: 'donde yo solo me enfoco en grabar y el equipo se encarga de todo lo demás.»',
+      },
+    ],
+  },
+
+  faq: {
+    label: 'Q&A',
+    title: 'Preguntas frecuentes antes de empezar.',
+    subtitle:
+      'Respuestas directas sobre nuestra metodología, alcance real, límites operativos y condiciones de trabajo.',
+    items: [
+      {
+        id: 'faq-filosofia',
+        question: '¿Cuál es la filosofía de trabajo de Neverand Agency y por qué no hacen edición suelta?',
+        answer:
+          'Partimos de una premisa clara: las vistas virales no pagan facturas; la autoridad y la intención de compra sí. La mayoría de marcas falla porque publica contenido genérico sin contexto estratégico o persigue tendencias vacías que atraen curiosos sin capacidad de compra. No somos una fábrica de edición por volumen ni una agencia tradicional de redes: somos un socio estratégico que diseña e instala sistemas de autoridad, guionización comercial y conversión. Editar clips aislados sin estrategia no construye demanda, por eso no vendemos edición suelta.',
+      },
+      {
+        id: 'faq-grabacion-remota',
+        question: '¿Cómo funciona el sistema de grabación para clientes internacionales/remotos?',
+        answer:
+          'Operamos con nuestro mecanismo de Extracción Modular de Autoridad y un calendario de baja fricción: grabas todo el contenido del mes en 1 o 2 sesiones concentradas siguiendo nuestros guiones. En lugar de decenas de videos aislados, grabas piezas madre de YouTube (12 a 15 minutos) estructuradas en bloques autocontenidos; de ese mismo material extraemos de forma nativa los 16 a 20 Reels y Shorts con ganchos de retención y ángulos comerciales. Para clientes remotos no realizamos grabación presencial.',
+      },
+      {
+        id: 'faq-alcance-internacional',
+        question: '¿Qué incluye y qué NO incluye el servicio Done-For-You internacional?',
+        answer:
+          'El Authority & Conversion Engine incluye investigación estratégica y arquitectura mensual de temas con intención comercial, guionización orientada a conversión, edición de 4 a 6 videos largos de YouTube y 16 a 20 Reels/Shorts con estilo visual propio, conceptos de títulos y miniaturas optimizados para CTR, infraestructura de conversión orgánica (bio, CTAs, descripciones y embudo DM/agenda), sistema de grabación en 1–2 sesiones/mes y auditoría profunda + hoja de ruta a 90 días en el Programa Trimestral. NO incluye edición suelta sin estrategia, trends vacíos, grabación presencial en remoto, gestión de Ads (Media Buying), Community Management tradicional ni Setters/Closers.',
+      },
+      {
+        id: 'faq-consultoria-local',
+        question: '¿Cómo funciona la Consultoría Creativa para empresas locales (Venezuela) y qué pasa si no tenemos grabador/editor interno?',
+        answer:
+          'Está diseñada para negocios locales consolidados (clínicas, centros odontológicos, inmobiliarias, concesionarios, academias, distribuidoras B2B, retail y hospitalidad) que buscan ventas reales en WhatsApp o tienda física, no likes vacíos. Vendemos criterio comercial y dirección ejecutiva aprovechando los recursos de grabación que ya tienes para no inflar costos fijos: inicias con el Nivel 1 — Diagnóstico & Sprint Comercial de 10 Días ($300 USD pago único: auditoría de comunicación y WhatsApp, Playbook con 12–15 guiones y sesión de dirección de 90 min) y continúas con el Nivel 2 — Retainer Mensual ($550–$750 USD/mes: 4 sesiones de dirección, 8–12 guiones, supervisión previa a publicar y guiones de cierre en WhatsApp/DM). Si no cuentas con grabador o editor interno, puedes sumar nuestro Módulo Opcional Add-on de Producción cotizado aparte.',
+      },
+      {
+        id: 'faq-revisiones-entregas',
+        question: '¿Cuáles son las políticas de revisiones y los tiempos de entrega?',
+        answer:
+          'Entregamos lotes de forma continua con las primeras piezas listas entre 48 y 72 horas después de recibir el material en bruto. Cada pieza incluye hasta 2 rondas de revisiones dentro de las 48 horas posteriores a la entrega (ajustes de ritmo, cortes, textos o música). Los cambios de guion posteriores a la grabación o las re-ediciones completas se cotizan como pieza nueva, y el cumplimiento del calendario depende de la entrega puntual del material respetando las estructuras aprobadas.',
+      },
+      {
+        id: 'faq-pagos-inicio',
+        question: '¿Qué métodos de pago aceptan y cuáles son las condiciones de inicio?',
+        answer:
+          'Para iniciar cualquier modalidad internacional o consultoría local el pago es 100% por adelantado. Aceptamos USDT (Binance), Zelle o transferencia sin recargo. Los pagos procesados mediante pasarelas como PayPal incluyen la comisión correspondiente de la plataforma.',
+      },
+      {
+        id: 'faq-limites-operativos',
+        question: '¿Manejan campañas de anuncios (Ads), prospectores (Setters) o Community Management tradicional?',
+        answer:
+          'No. Mantenemos límites operativos estrictos para enfocar el 100% de nuestra ejecución en autoridad y conversión orgánica: no gestionamos pauta publicitaria (Media Buying / Ads), no operamos como Community Manager tradicional (no manejamos contraseñas, publicaciones de relleno ni efemérides), no hacemos trends vacíos ni humor sin sentido comercial, y no ejecutamos prospección manual ni cierre de llamadas (Setters / Closers). En empresas locales, el cierre final también depende de la rapidez de respuesta de tu equipo comercial en WhatsApp.',
       },
     ],
   },
@@ -265,7 +331,7 @@ export const NEVERAND_DATA = {
     fanCards: [
       {
         id: 'fan-tino',
-        handle: '@tinomossu',
+        handle: '@tino.mossu',
         instagramUrl: 'https://www.instagram.com/tino.mossu/',
         name: 'Tino Mossu',
         role: 'Negocios & High-Ticket',
@@ -309,8 +375,8 @@ export const NEVERAND_DATA = {
       },
       {
         id: 'fan-torete',
-        handle: '@toretevidal',
-        instagramUrl: 'https://www.instagram.com/toretevidal/',
+        handle: '@torete',
+        instagramUrl: 'https://www.instagram.com/torete/',
         name: 'Torete',
         role: 'Motor, Lujo & Emprendimiento',
         image: '/images/creators/torete-portrait.jpg',
@@ -320,8 +386,8 @@ export const NEVERAND_DATA = {
       },
       {
         id: 'fan-izan',
-        handle: '@izanalonso1',
-        instagramUrl: 'https://www.instagram.com/izanalonso1/',
+        handle: '@izanaloonso1',
+        instagramUrl: 'https://www.instagram.com/izanaloonso1/',
         name: 'Izan Alonso',
         role: 'Agencias Digitales & IA',
         image: '/images/creators/izan-avatar.jpg',
@@ -331,8 +397,8 @@ export const NEVERAND_DATA = {
       },
       {
         id: 'fan-roger',
-        handle: '@rogerblanco',
-        instagramUrl: 'https://www.instagram.com/rogerblanco/',
+        handle: '@rogerblancoo',
+        instagramUrl: 'https://www.instagram.com/rogerblancoo/',
         name: 'Roger Blanco',
         role: 'E-Commerce & Negocios Digitales',
         image: '/images/creators/roger-portrait.jpg',
@@ -340,6 +406,50 @@ export const NEVERAND_DATA = {
         imageCrop: { objectPosition: '48% 48%', transformOrigin: '48% 48%', scale: 1.48 },
         rotateDeg: 11,
         offsetY: 42,
+      },
+      {
+        id: 'fan-ajimenez',
+        handle: '@ajimenezs_',
+        instagramUrl: 'https://www.instagram.com/ajimenezs_/',
+        name: 'Alejandro Jimenez',
+        role: 'YouTube Strategy & Thumbnails',
+        image: '/images/creators/ajimenez-portrait.jpg',
+        imageCrop: { objectPosition: '50% 50%', transformOrigin: '50% 50%', scale: 1.07 },
+        rotateDeg: 0,
+        offsetY: 0,
+      },
+      {
+        id: 'fan-jandropulido',
+        handle: '@jandropulido_1',
+        instagramUrl: 'https://www.instagram.com/jandropulido_1/',
+        name: 'Alejandro Pulido',
+        role: 'Closing & Negocios Online',
+        image: '/images/creators/jandropulido-portrait.jpg',
+        imageCrop: { objectPosition: '50% 50%', transformOrigin: '50% 50%', scale: 1.07 },
+        rotateDeg: 0,
+        offsetY: 0,
+      },
+      {
+        id: 'fan-uriimaas',
+        handle: '@uriimaas',
+        instagramUrl: 'https://www.instagram.com/uriimaas/',
+        name: 'Uri Mas',
+        role: 'Co-Founder · Lgndry Marketing',
+        image: '/images/creators/urimas-portrait.jpg',
+        imageCrop: { objectPosition: '50% 50%', transformOrigin: '50% 50%', scale: 1.07 },
+        rotateDeg: 0,
+        offsetY: 0,
+      },
+      {
+        id: 'fan-alejandrolobsang',
+        handle: '@alejandrolobsang',
+        instagramUrl: 'https://www.instagram.com/alejandrolobsang/',
+        name: 'Alejandro Lobsang',
+        role: 'Entrepreneur & Filmmaker',
+        image: '/images/creators/alejandrolobsang-portrait.jpg',
+        imageCrop: { objectPosition: '50% 50%', transformOrigin: '50% 50%', scale: 1.07 },
+        rotateDeg: 0,
+        offsetY: 0,
       },
     ] as FanCreatorCard[],
     metrics: [
@@ -767,7 +877,7 @@ export const NEVERAND_DATA = {
       {
         id: 'torete',
         name: 'Torete',
-        handle: '@toretevidal',
+        handle: '@torete',
         avatar: '/images/creators/torete-portrait.jpg',
         niche: 'Superdeportivos & Negocios',
         channels: [
@@ -821,14 +931,14 @@ export const NEVERAND_DATA = {
           {
             id: 'instagram',
             label: 'Instagram',
-            url: 'instagram.com/toretevidal',
+            url: 'instagram.com/torete',
             before: {
               badge: 'Antes',
               followers: 'Clips sin pulir',
               following: 'Sin estrategia',
               bioTitle: 'Torete',
               bioLines: ['Publicaciones aisladas sin narrativa continua ni estética de alto valor.'],
-              linkText: 'instagram.com/toretevidal',
+              linkText: 'instagram.com/torete',
               statsLabel: 'Alcance desaprovechado',
               thumbnails: [
                 { title: 'Video sin color', views: '12K', tone: 'muted' },
@@ -841,9 +951,9 @@ export const NEVERAND_DATA = {
               badge: 'Después · Neverand',
               followers: 'Referente motor & business',
               following: 'Contenido diario',
-              bioTitle: 'Christian Vidal · @toretevidal',
+              bioTitle: 'Christian Vidal · @torete',
               bioLines: ['Reels dinámicos de superdeportivos, operativa empresarial y estilo de vida de alto nivel.'],
-              linkText: 'instagram.com/toretevidal',
+              linkText: 'instagram.com/torete',
               statsLabel: 'Millones de impresiones mensuales',
               thumbnails: [
                 {
@@ -871,73 +981,119 @@ export const NEVERAND_DATA = {
   },
 
   plans: {
-    label: 'Planes',
-    title: 'Elige la célula exacta para escalar tu contenido.',
+    label: 'Planes y modalidades',
+    title: 'Sistemas de autoridad diseñados para generar intención de compra.',
     subtitle:
-      'Sin contratos opacos ni editores improvisados. Integra un equipo dedicado adaptado a tu ritmo de publicación y objetivos comerciales.',
-    items: [
+      'Las vistas virales no pagan facturas; la autoridad y la intención de compra sí. No vendemos edición suelta ni community management: elegimos la estructura exacta según tu mercado.',
+    termsFootnote:
+      'Condiciones de inicio: pago 100% por adelantado · Sin recargo vía USDT (Binance), Zelle o transferencia (PayPal incluye comisión de plataforma) · Hasta 2 rondas de revisión dentro de las 48h posteriores a la entrega.',
+    markets: [
       {
-        id: 'esencial',
-        name: 'Esencial',
-        tagline: 'Consistencia diaria en formato corto de alto impacto',
-        price: '$1.500',
-        period: '/ mes',
-        ctaLabel: 'Empezar con Esencial',
-        icon: 'zap',
-        features: [
-          { text: '16 a 20 piezas cortas al mes (Reels, TikTok, Shorts)', included: true },
-          { text: 'Hooks visuales diseñados para los primeros 2s', included: true },
-          { text: 'Subtítulos de marca + diseño sonoro', included: true },
-          { text: 'Guiones y ángulos orientados a retención', included: true },
-          { text: 'Entregas garantizadas en 48h', included: true },
-          { text: 'Canal directo con tu editor asignado', included: true },
-          { text: 'Revisión mensual de curvas de retención', included: true },
-          { text: 'Edición de contenido largo en YouTube', included: false },
-          { text: 'Consultoría y rebranding integral de marca', included: false },
+        id: 'internacional',
+        badge: 'OFERTA INTERNACIONAL · DONE-FOR-YOU',
+        title: 'Authority & Conversion Engine',
+        description:
+          'Para fundadores, creadores referentes, coaches, mentores, infoproductores y firmas High-Ticket con oferta validada. Mecanismo de Extracción Modular de Autoridad: piezas madre de YouTube (12–15 min) convertidas de forma nativa en micro-contenidos comerciales.',
+        items: [
+          {
+            id: 'intl-mensual',
+            name: 'Plan Mensual Flexible',
+            tagline:
+              'Ejecución integral mensual sin permanencia para escalar adquisición orgánica en 1 o 2 sesiones de grabación al mes.',
+            price: '$1,800 USD',
+            period: '/ mes',
+            priceNote: 'Modalidad mensual · Renovación flexible',
+            ctaLabel: 'Aplicar al Plan Mensual',
+            icon: 'zap',
+            features: [
+              { text: '4 a 6 videos largos de YouTube al mes (12–15 min) con estilo visual propio', included: true },
+              { text: '16 a 20 Reels y Shorts extraídos de forma nativa con ángulos comerciales', included: true },
+              { text: 'Investigación estratégica y arquitectura mensual de temas con intención de compra', included: true },
+              { text: 'Guionización orientada a conversión para YouTube y ganchos de formato corto', included: true },
+              { text: 'Optimización de empaquetado (CTR): conceptos de títulos y miniaturas', included: true },
+              { text: 'Infraestructura orgánica: bio, CTAs, descripciones y embudo DM / agenda', included: true },
+              { text: 'Sistema de grabación de baja fricción (1–2 sesiones/mes) y entregas en 48–72h', included: true },
+              { text: 'Auditoría inicial profunda y hoja de ruta estratégica a 90 días', included: false },
+              { text: 'No incluye grabación presencial, pauta (Ads), Community Management ni Setters/Closers', included: false },
+            ],
+          },
+          {
+            id: 'intl-trimestral',
+            name: 'Programa Trimestral (90 Días)',
+            tagline:
+              'Nuestro sistema Done-For-You completo con hoja de ruta a 90 días para instalar autoridad sostenida y maximizar ROI.',
+            price: '$1,550 USD',
+            period: '/ mes',
+            priceNote: 'Pago trimestral de $4,650 USD · Ahorro de $750 USD',
+            ctaLabel: 'Aplicar al Programa 90 Días',
+            icon: 'star',
+            recommended: true,
+            recommendedLabel: 'RECOMENDADO · 90 DÍAS',
+            features: [
+              { text: 'Todo el alcance mensual del Authority & Conversion Engine', included: true },
+              { text: 'Auditoría inicial profunda de posicionamiento, oferta y objeciones', included: true, badge: '90 DÍAS', badgeStyle: 'solid' },
+              { text: 'Hoja de ruta estratégica a 90 días orientada a autoridad y captura de leads', included: true, badge: '90 DÍAS', badgeStyle: 'solid' },
+              { text: '4 a 6 YouTube largos (12–15 min) + 16 a 20 Reels/Shorts nativos al mes', included: true },
+              { text: 'Investigación estratégica, guionización comercial y empaquetado de alto CTR', included: true },
+              { text: 'Infraestructura completa de conversión orgánica (bio, CTAs y embudo DM/agenda)', included: true },
+              { text: 'Grabación en 1–2 sesiones/mes · Primeras entregas en 48–72h · Hasta 2 rondas de revisión', included: true },
+              { text: 'No vendemos edición suelta sin estrategia ni perseguimos tendencias vacías', included: false },
+              { text: 'No incluye grabación presencial, Ads (Media Buying), Community Management ni Setters/Closers', included: false },
+            ],
+          },
         ],
       },
       {
-        id: 'escala',
-        name: 'Escala',
-        tagline: 'Para creadores que construyen autoridad en largo y corto',
-        price: '$3.200',
-        period: '/ mes',
-        ctaLabel: 'Elegir Escala',
-        icon: 'star',
-        recommended: true,
-        recommendedLabel: 'RECOMENDADO',
-        features: [
-          { text: 'Todo lo incluido en el plan Esencial', included: true },
-          { text: '24 a 30 piezas cortas mensuales', included: true },
-          { text: '4 videos largos de YouTube al mes', included: true, badge: 'ESCALA', badgeStyle: 'subtle' },
-          { text: 'Miniaturas de alto CTR + packaging completo', included: true, badge: 'ESCALA', badgeStyle: 'subtle' },
-          { text: 'Color grading y edición narrativa cinematográfica', included: true },
-          { text: 'Auditoría y optimización de perfil embudo', included: true },
-          { text: 'Sesiones quincenales de estrategia y retención', included: true },
-          { text: 'Prioridad de entrega en 24–48h', included: true },
-          { text: 'Dirección creativa exclusiva + equipo multi-canal', included: false },
+        id: 'local-venezuela',
+        badge: 'OFERTA LOCAL (VENEZUELA) · CONSULTORÍA Y DIRECCIÓN COMERCIAL',
+        title: 'Criterio Comercial & Dirección Ejecutiva',
+        description:
+          'Para negocios consolidados con flujo de caja activo (clínicas, odontología, inmobiliarias, concesionarios, academias, B2B, retail y hospitalidad) que quieren ventas en WhatsApp o tienda física aprovechando su capacidad interna sin inflar costos fijos.',
+        items: [
+          {
+            id: 'local-sprint',
+            name: 'Nivel 1 · Diagnóstico & Sprint Comercial',
+            tagline:
+              'Puerta de entrada intensiva de 10 días para ordenar tu oferta, tu comunicación y tu flujo comercial antes de escalar.',
+            price: '$300 USD',
+            period: 'pago único',
+            priceNote: 'Sprint de 10 días · Puerta de entrada',
+            ctaLabel: 'Iniciar Diagnóstico (10 Días)',
+            icon: 'zap',
+            features: [
+              { text: 'Auditoría integral de comunicación, oferta y flujo de atención en WhatsApp/DM', included: true },
+              { text: 'Definición clara de diferenciales competitivos del negocio', included: true },
+              { text: 'Playbook Creativo y Comercial con 12 a 15 conceptos y guiones listos para grabar', included: true, badge: 'PLAYBOOK', badgeStyle: 'subtle' },
+              { text: 'Sesión privada de dirección (90 min) para entrenar al equipo en encuadres, teléfono y CTAs', included: true },
+              { text: 'No incluye grabación ni edición de video dentro del fee base', included: false },
+              { text: 'No somos agencia de Community Management (sin manejo de claves ni efemérides)', included: false },
+            ],
+          },
+          {
+            id: 'local-retainer',
+            name: 'Nivel 2 · Dirección Creativa & Ventas',
+            tagline:
+              'Nos integramos mes a mes como tu departamento de dirección creativa y comercial para transformar vistas en ventas reales.',
+            price: '$550 – $750 USD',
+            period: '/ mes',
+            priceNote: 'Retainer mensual · Según volumen de líneas de negocio',
+            ctaLabel: 'Aplicar a Dirección Mensual',
+            icon: 'shield',
+            recommended: true,
+            recommendedLabel: 'RETAINER MENSUAL',
+            features: [
+              { text: '4 sesiones mensuales de dirección creativa y estrategia comercial', included: true },
+              { text: '8 a 12 guiones mensuales orientados a conversión y ventas', included: true },
+              { text: 'Supervisión de calidad técnica y comercial antes de publicar', included: true },
+              { text: 'Optimización de guiones de respuesta y cierre en WhatsApp/DM', included: true, badge: 'WHATSAPP', badgeStyle: 'solid' },
+              { text: 'Módulo Opcional Add-on de Producción (grabación/edición cotizada aparte si no tienen equipo)', included: true, badge: 'ADD-ON', badgeStyle: 'subtle' },
+              { text: 'No incluye grabación ni edición en el fee base ni gestión de Community Management', included: false },
+              { text: 'No hacemos trends vacíos ni garantizamos cierres sin respuesta rápida en WhatsApp', included: false },
+            ],
+          },
         ],
       },
-      {
-        id: 'partner',
-        name: 'Partner',
-        tagline: 'Departamento completo de contenido y dirección de marca',
-        price: '$5.500',
-        period: '/ mes',
-        ctaLabel: 'Aplicar a Partner',
-        icon: 'shield',
-        features: [
-          { text: 'Volumen coordinado de largo + corto formato', included: true },
-          { text: 'Célula dedicada: editores senior + diseñador CTR', included: true },
-          { text: 'Rebranding integral y dirección visual 360°', included: true, badge: 'PARTNER', badgeStyle: 'solid' },
-          { text: 'Producción de VSLs, documentales y podcasts', included: true, badge: 'PARTNER', badgeStyle: 'solid' },
-          { text: 'Calendario editorial, guiones y reportes KPI', included: true, badge: 'PARTNER', badgeStyle: 'solid' },
-          { text: 'Optimización continua de embudo orgánico', included: true, badge: 'PARTNER', badgeStyle: 'solid' },
-          { text: 'Distribución multiplataforma (YT, IG, TikTok, X)', included: true },
-          { text: 'Soporte prioritario 1 a 1 con dirección creativa', included: true },
-        ],
-      },
-    ] as PricingPlan[],
+    ] as PlanMarketGroup[],
   },
 
   services: {
@@ -989,7 +1145,7 @@ export const NEVERAND_DATA = {
       {
         id: 't-tino',
         name: 'Tino Mossu',
-        handle: '@tinomossu',
+        handle: '@tino.mossu',
         role: 'Fundador · U del Closer & Factor Studios',
         quote: '«Delegar la edición con Neverand nos permitió sostener volumen diario sin bajar el estándar cinematográfico.»',
         fullStory:
@@ -1037,7 +1193,7 @@ export const NEVERAND_DATA = {
       {
         id: 't-torete',
         name: 'Torete (Christian Vidal)',
-        handle: '@toretevidal',
+        handle: '@torete',
         role: 'Creador & Empresario · Motor y Negocios',
         quote: '«Dieron el salto de calidad visual que necesitaba mi nueva etapa de motor de lujo y negocios.»',
         fullStory:
@@ -1049,7 +1205,7 @@ export const NEVERAND_DATA = {
       {
         id: 't-izan',
         name: 'Izan Alonso',
-        handle: '@izanalonso1',
+        handle: '@izanaloonso1',
         role: 'Fundador · Agencias Digitales & IA',
         quote: '«Pasamos de editar sin sistema a lanzar clases largas y miniaturas que disparan el CTR desde el día uno.»',
         fullStory:
@@ -1061,7 +1217,7 @@ export const NEVERAND_DATA = {
       {
         id: 't-roger',
         name: 'Roger Blanco',
-        handle: '@rogerblanco',
+        handle: '@rogerblancoo',
         role: 'Emprendedor · E-Commerce & Marca Personal',
         quote: '«Por fin el contenido orgánico acompaña y multiplica la autoridad de toda nuestra operación digital.»',
         fullStory:

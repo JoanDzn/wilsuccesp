@@ -7,6 +7,7 @@ import { MechanismSection } from '@/components/neverand/MechanismSection';
 import { WorkSection } from '@/components/neverand/WorkSection';
 import { ServicesSection } from '@/components/neverand/ServicesSection';
 import { MetricsSection } from '@/components/neverand/MetricsSection';
+import { FaqSection } from '@/components/neverand/FaqSection';
 import { FinalCtaAndFooter } from '@/components/neverand/FinalCtaAndFooter';
 
 export default function HomePage() {
@@ -25,6 +26,7 @@ export default function HomePage() {
         <WorkSection />
         <ServicesSection />
         <MetricsSection />
+        <FaqSection />
       </main>
 
       <FinalCtaAndFooter />

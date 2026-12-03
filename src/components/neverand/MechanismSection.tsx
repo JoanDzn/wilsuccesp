@@ -36,7 +36,7 @@ export function MechanismSection() {
       <div className="mt-14 sm:mt-16 nv-edge-fade-mask overflow-hidden py-2">
         <div
           className="nv-marquee-track"
-          style={{ '--nv-marquee-duration': '88s' } as React.CSSProperties}
+          style={{ '--nv-marquee-duration': '136s' } as React.CSSProperties}
         >
           {[0, 1].map((groupIdx) => (
             <div

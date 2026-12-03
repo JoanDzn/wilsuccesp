@@ -71,18 +71,22 @@ export function HeroSection({ onRevealDone }: HeroSectionProps) {
 
       if (textStageRef.current) {
         if (remaining <= 0.0005) {
+          textStageRef.current.style.visibility = 'visible';
           textStageRef.current.style.transform =
             textScrollY > 0.1 ? `translate3d(0px, ${textScrollY.toFixed(2)}px, 0px)` : 'none';
           textStageRef.current.style.opacity = '1';
           textStageRef.current.style.filter = 'none';
         } else {
+          // Oculto al 100% durante el inicio del difuminado largo del preloader
+          const textOpacity = Math.max(0, Math.min(1, (revealProgress - 0.3) / 0.52));
           const ty = remaining * 250 + textScrollY;
           const rotX = remaining * 10;
           const sc = 0.92 + revealProgress * 0.08;
           const blurPx = remaining * 3.5;
 
+          textStageRef.current.style.visibility = textOpacity > 0.005 ? 'visible' : 'hidden';
           textStageRef.current.style.transform = `perspective(1150px) translate3d(0px, ${ty.toFixed(2)}px, 0px) rotateX(${rotX.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
-          textStageRef.current.style.opacity = String(Math.min(1, 0.15 + revealProgress * 1.85));
+          textStageRef.current.style.opacity = textOpacity.toFixed(3);
           textStageRef.current.style.filter = blurPx > 0.05 ? `blur(${blurPx.toFixed(2)}px)` : 'none';
         }
       }
@@ -128,6 +132,17 @@ export function HeroSection({ onRevealDone }: HeroSectionProps) {
 
   const showCtas = Boolean(prefersReducedMotion || revealDone);
 
+  // Si se activa movimiento reducido o fallback sin WebGL, asegurar visibilidad del texto
+  useEffect(() => {
+    if (!prefersReducedMotion && !revealDone) return;
+    if (prefersReducedMotion && textStageRef.current) {
+      textStageRef.current.style.visibility = 'visible';
+      textStageRef.current.style.opacity = '1';
+      textStageRef.current.style.transform = 'none';
+      textStageRef.current.style.filter = 'none';
+    }
+  }, [prefersReducedMotion, revealDone]);
+
   useEffect(() => {
     if (showCtas) {
       onRevealDone?.();
@@ -136,18 +151,18 @@ export function HeroSection({ onRevealDone }: HeroSectionProps) {
 
   return (
     <>
-      {/* Pantalla de carga minimalista: solo el logo hasta que la montaña 3D esté lista */}
+      {/* Pantalla de carga minimalista: solo el logo con difuminado largo y suave hacia la montaña */}
       <AnimatePresence>
         {!sceneReady && (
           <motion.div
             key="nv-3d-preloader"
             initial={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.32, ease: REVEAL_EASE }}
+            transition={{ duration: 1.05, ease: [0.25, 0.1, 0.25, 1] }}
             aria-label="Cargando Neverand Agency"
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-[#FFFFFF]"
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-[#FFFFFF] pointer-events-none"
           >
-            <NeverandLogo variant="light" size="lg" showText={false} />
+            <NeverandLogo variant="light" size="lg" showText={false} decorative />
           </motion.div>
         )}
       </AnimatePresence>
@@ -169,7 +184,9 @@ export function HeroSection({ onRevealDone }: HeroSectionProps) {
           <div
             ref={textStageRef}
             style={{ transformStyle: 'preserve-3d' }}
-            className="w-full max-w-[1320px] mx-auto flex flex-col items-center will-change-transform"
+            className={`w-full max-w-[1320px] mx-auto flex flex-col items-center will-change-transform ${
+              showCtas ? '' : 'opacity-0 invisible'
+            }`}
           >
             {/* 1. Badge superior de prueba social (plano Z adelantado dentro del texto) */}
             <div

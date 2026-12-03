@@ -8,6 +8,7 @@ interface NeverandLogoProps {
   showText?: boolean;
   collapsed?: boolean;
   size?: 'sm' | 'md' | 'lg';
+  decorative?: boolean;
   className?: string;
 }
 
@@ -16,6 +17,7 @@ export function NeverandLogo({
   showText = true,
   collapsed = false,
   size = 'md',
+  decorative = false,
   className = '',
 }: NeverandLogoProps) {
   const isForcedDark = variant === 'dark';
@@ -32,7 +34,7 @@ export function NeverandLogo({
       <span className={`relative ${dimensions.box} shrink-0 flex items-center justify-center`}>
         <Image
           src="/images/neverand/logo-dark.png"
-          alt="Logo Neverand Agency"
+          alt={decorative ? '' : 'Logo Neverand Agency'}
           width={96}
           height={96}
           priority

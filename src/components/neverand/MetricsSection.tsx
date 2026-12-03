@@ -43,38 +43,44 @@ export function MetricsSection() {
           ))}
         </div>
 
-        {/* 3 Filas horizontales minimalistas de casos */}
-        <div className="mt-14 sm:mt-16 divide-y divide-[var(--nv-line)] border-y border-[var(--nv-line)]">
-          {metrics.highlights.map((item) => (
-            <article
-              key={item.id}
-              className="py-7 sm:py-8 grid grid-cols-1 md:grid-cols-12 gap-5 items-center"
-            >
-              <div className="md:col-span-4 flex items-center gap-4">
-                <div className="relative w-12 h-12 rounded-full overflow-hidden border border-[var(--nv-line-strong)] shrink-0 bg-[var(--nv-card)]">
-                  <Image
-                    src={item.avatar}
-                    alt={item.name}
-                    fill
-                    sizes="56px"
-                    className={`object-cover ${'imagePosition' in item && item.imagePosition ? item.imagePosition : 'object-top'}`}
-                  />
+        {/* 3 Comentarios reales de creadores sobre Neverand (Merka, Roger, Izan) */}
+        <div className="mt-14 sm:mt-16">
+          <p className="mb-4 text-[12px] font-semibold uppercase tracking-[0.12em] text-[var(--nv-ink-3)]">
+            Lo que dicen los creadores
+          </p>
+          <div className="divide-y divide-[var(--nv-line)] border-y border-[var(--nv-line)]">
+            {metrics.highlights.map((item) => (
+              <article
+                key={item.id}
+                className="py-7 sm:py-8 grid grid-cols-1 md:grid-cols-12 gap-5 items-center"
+              >
+                <div className="md:col-span-4 flex items-center gap-4">
+                  <div className="relative w-12 h-12 rounded-full overflow-hidden border border-[var(--nv-line-strong)] shrink-0 bg-[var(--nv-card)]">
+                    <Image
+                      src={item.avatar}
+                      alt={item.name}
+                      width={56}
+                      height={56}
+                      loading="eager"
+                      className={`w-full h-full object-cover ${'imagePosition' in item && item.imagePosition ? item.imagePosition : 'object-top'}`}
+                    />
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="text-[16px] font-semibold tracking-[-0.02em] text-[var(--nv-ink)] truncate">
+                      {item.name}
+                    </h3>
+                    <p className="text-[13px] text-[var(--nv-ink-3)] truncate">{item.role}</p>
+                  </div>
                 </div>
-                <div className="min-w-0">
-                  <h3 className="text-[16px] font-semibold tracking-[-0.02em] text-[var(--nv-ink)] truncate">
-                    {item.name}
-                  </h3>
-                  <p className="text-[13px] text-[var(--nv-ink-3)] truncate">{item.role}</p>
-                </div>
-              </div>
 
-              <p className="md:col-span-8 text-[15px] sm:text-[16px] font-normal leading-[1.6] text-[var(--nv-ink-2)]">
-                {item.before}{' '}
-                <strong className="font-semibold text-[var(--nv-ink)]">{item.boldOutcome}</strong>{' '}
-                {item.after}
-              </p>
-            </article>
-          ))}
+                <blockquote className="md:col-span-8 text-[15px] sm:text-[16px] font-normal leading-[1.65] text-[var(--nv-ink-2)]">
+                  {item.before}{' '}
+                  <strong className="font-semibold text-[var(--nv-ink)]">{item.boldOutcome}</strong>{' '}
+                  {item.after}
+                </blockquote>
+              </article>
+            ))}
+          </div>
         </div>
 
         <div className="mt-12 flex justify-center">

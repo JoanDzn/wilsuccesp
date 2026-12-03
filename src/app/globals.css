@@ -72,6 +72,8 @@
 }
 
 html {
+  /* Reserva el hueco de la barra: bloquear el scroll en la carga no desplaza el logo centrado */
+  scrollbar-gutter: stable;
   scroll-behavior: smooth;
   background-color: var(--nv-bg);
   color: var(--nv-ink);

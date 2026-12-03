@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'Neverand Agency' }],
   icons: {
-    icon: '/images/neverand/logo-dark.png',
+    apple: '/images/neverand/logo-dark.png',
   },
   openGraph: {
     title: 'Neverand Agency | Tu Departamento de Contenido Orgánico y Marca',
