@@ -18,7 +18,11 @@ const NvMountainScene = dynamic(
 const SPEEDS = ['1.0×', '1.2×', '1.5×'] as const;
 const REVEAL_EASE = [0.16, 1, 0.3, 1] as const;
 
-export function HeroSection() {
+interface HeroSectionProps {
+  onRevealDone?: () => void;
+}
+
+export function HeroSection({ onRevealDone }: HeroSectionProps) {
   const { hero } = NEVERAND_DATA;
   const prefersReducedMotion = useReducedMotion();
 
@@ -43,21 +47,36 @@ export function HeroSection() {
     setRevealDone(true);
   }, []);
 
-  // Sincronizado con el descenso inicial: el texto emerge desde abajo POR EN MEDIO de ambas montañas 3D
-  // y al terminar la animación queda 100% quieto; las montañas tampoco bajan al hacer scroll.
+  // Sincronizado con la animación inicial y el scroll:
+  // Al scrollear bajan con relación exacta de paralaje 0.5 (montaña frontal) : 1.7 (texto escondiéndose detrás) : 2.5 (montaña del fondo).
   const handleMotionFrame = useCallback(
-    ({ revealProgress }: HeroMotionFrame) => {
+    ({ revealProgress, scrollPx }: HeroMotionFrame) => {
       if (prefersReducedMotion) return;
 
       const remaining = 1 - revealProgress;
+      const baseScrollShift = scrollPx * 0.36;
+      const frontScrollY = baseScrollShift * 0.5;
+      const textScrollY = baseScrollShift * 1.7;
+      const backScrollY = baseScrollShift * 2.5;
+
+      if (frontMountainHostRef.current) {
+        frontMountainHostRef.current.style.transform =
+          frontScrollY > 0.1 ? `translate3d(0px, ${frontScrollY.toFixed(2)}px, 0px)` : 'none';
+      }
+
+      if (backMountainHostRef.current) {
+        backMountainHostRef.current.style.transform =
+          backScrollY > 0.1 ? `translate3d(0px, ${backScrollY.toFixed(2)}px, 0px)` : 'none';
+      }
 
       if (textStageRef.current) {
         if (remaining <= 0.0005) {
-          textStageRef.current.style.transform = 'none';
+          textStageRef.current.style.transform =
+            textScrollY > 0.1 ? `translate3d(0px, ${textScrollY.toFixed(2)}px, 0px)` : 'none';
           textStageRef.current.style.opacity = '1';
           textStageRef.current.style.filter = 'none';
         } else {
-          const ty = remaining * 250;
+          const ty = remaining * 250 + textScrollY;
           const rotX = remaining * 10;
           const sc = 0.92 + revealProgress * 0.08;
           const blurPx = remaining * 3.5;
@@ -109,33 +128,26 @@ export function HeroSection() {
 
   const showCtas = Boolean(prefersReducedMotion || revealDone);
 
+  useEffect(() => {
+    if (showCtas) {
+      onRevealDone?.();
+    }
+  }, [showCtas, onRevealDone]);
+
   return (
     <>
-      {/* Pantalla de carga: no muestra la página hasta que la montaña 3D esté al 100% */}
+      {/* Pantalla de carga minimalista: solo el logo hasta que la montaña 3D esté lista */}
       <AnimatePresence>
         {!sceneReady && (
           <motion.div
             key="nv-3d-preloader"
             initial={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.38, ease: REVEAL_EASE }}
-            aria-label="Cargando escena 3D de Neverand Agency"
-            className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#FFFFFF] px-6"
+            transition={{ duration: 0.32, ease: REVEAL_EASE }}
+            aria-label="Cargando Neverand Agency"
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-[#FFFFFF]"
           >
-            <div className="flex flex-col items-center gap-5">
-              <NeverandLogo variant="light" size="lg" showText={false} />
-              <div className="w-40 h-[2px] rounded-full bg-[#E2E8F0] overflow-hidden">
-                <motion.div
-                  initial={{ x: '-100%' }}
-                  animate={{ x: '100%' }}
-                  transition={{ duration: 1.1, repeat: Infinity, ease: 'easeInOut' }}
-                  className="w-2/3 h-full rounded-full bg-[#1B64F2]"
-                />
-              </div>
-              <p className="text-[12px] font-medium tracking-[0.08em] uppercase text-[#6B7280]">
-                Cargando experiencia
-              </p>
-            </div>
+            <NeverandLogo variant="light" size="lg" showText={false} />
           </motion.div>
         )}
       </AnimatePresence>
@@ -149,11 +161,11 @@ export function HeroSection() {
         <div
           ref={backMountainHostRef}
           aria-hidden="true"
-          className="absolute inset-0 z-[5] w-full h-full pointer-events-none select-none opacity-65"
+          className="absolute inset-0 z-[5] w-full h-full pointer-events-none select-none opacity-65 will-change-transform"
         />
 
         {/* CAPA 2 (z-10): Texto 2D emergiendo desde abajo POR EN MEDIO de ambas montañas 3D */}
-        <div className="absolute inset-x-0 top-[13.5%] sm:top-[15%] lg:top-[15.5%] z-10 flex flex-col items-center text-center px-5 sm:px-8 pointer-events-none">
+        <div className="absolute inset-x-0 top-[13.8%] sm:top-[max(108px,calc(47svh-270px))] lg:top-[max(108px,calc(48.5svh-280px))] z-10 flex flex-col items-center text-center px-5 sm:px-8 pointer-events-none">
           <div
             ref={textStageRef}
             style={{ transformStyle: 'preserve-3d' }}
@@ -236,18 +248,18 @@ export function HeroSection() {
             {/* 3. Subtítulo */}
             <p
               ref={subtitleLayerRef}
-              className="mt-5 sm:mt-6 max-w-[660px] text-[15px] sm:text-[18px] lg:text-[19px] font-normal leading-[1.55] tracking-[-0.012em] text-[#4B5563] will-change-transform"
+              className="mt-5 sm:mt-6 max-w-[560px] 2xl:max-w-[660px] text-[15px] sm:text-[17px] 2xl:text-[19px] font-normal leading-[1.55] tracking-[-0.012em] text-[#4B5563] will-change-transform"
             >
               {hero.subtitle}
             </p>
           </div>
         </div>
 
-        {/* CAPA 3 (z-20): Montaña frontal "Nv" 3D DELANTE del texto (anclada al scrollear) */}
+        {/* CAPA 3 (z-20): Montaña frontal "Nv" 3D DELANTE del texto */}
         <div
           ref={frontMountainHostRef}
           aria-hidden="true"
-          className="absolute inset-0 z-20 w-full h-full pointer-events-none select-none"
+          className="absolute inset-0 z-20 w-full h-full pointer-events-none select-none will-change-transform"
         />
 
         {/* Controlador WebGL sincronizado para ambas cordilleras 3D (trasera y frontal) */}

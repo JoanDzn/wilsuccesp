@@ -5,6 +5,7 @@ import * as THREE from 'three';
 
 export interface HeroMotionFrame {
   revealProgress: number;
+  scrollPx: number;
 }
 
 interface NvMountainSceneProps {
@@ -23,10 +24,10 @@ function createSeededRandom(seed: number) {
   };
 }
 
-/** Curva suave y majestuosa para el descenso lento de la montaña desde arriba */
-function easeInOutQuint(t: number): number {
+/** Curva ease-out con velocidad inicial activa: la montaña ya baja en movimiento desde el primer frame */
+function easeOutCubic(t: number): number {
   const x = Math.max(0, Math.min(1, t));
-  return x < 0.5 ? 16 * x * x * x * x * x : 1 - Math.pow(-2 * x + 2, 5) / 2;
+  return 1 - Math.pow(1 - x, 3);
 }
 
 interface RidgeDef {
@@ -153,6 +154,13 @@ function buildMountainRangeMesh(
   const stepX = width / segX;
   const stepZ = depth / segZ;
 
+  // Hombro frontal redondeado continuo (arco cuarto-elíptico sin corte horizontal brusco)
+  const skirtRows =
+    frontSkirtDrop > 8 ? Math.min(18, Math.floor(segZ * 0.34)) : Math.min(6, Math.floor(segZ * 0.2));
+  const skirtStart = rows - 1 - skirtRows;
+  const zSkirtStart = -depth / 2 + skirtStart * stepZ + zOffset;
+  const skirtRadiusZ = skirtRows * stepZ;
+
   const grid: Array<[number, number, number]> = [];
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
@@ -162,7 +170,9 @@ function buildMountainRangeMesh(
       const isEdge = r === 0 || r === rows - 1 || c === 0 || c === cols - 1;
       if (!isEdge) {
         x += (rand() - 0.5) * stepX * 0.52;
-        z += (rand() - 0.5) * stepZ * 0.52;
+        if (r < skirtStart) {
+          z += (rand() - 0.5) * stepZ * 0.52;
+        }
       }
 
       let y = sampleHeight(x, z, ridges);
@@ -171,12 +181,23 @@ function buildMountainRangeMesh(
       } else if (r === 1) {
         y = y * 0.45 - 1.2;
       }
-      if (r === rows - 1) {
-        y = -frontSkirtDrop;
-      } else if (r === rows - 2) {
-        y = -frontSkirtDrop * 0.36;
-      } else if (r === rows - 3) {
-        y = -0.8;
+
+      if (r >= skirtStart && skirtRows > 0) {
+        const rawU = (r - skirtStart) / skirtRows;
+        // Ondulación orgánica sutil para evitar cualquier línea recta horizontal en la caída
+        const wave =
+          (Math.sin(x * 0.23) * 0.045 + Math.cos(x * 0.49 + 0.9) * 0.025) *
+          Math.sin(rawU * Math.PI);
+        const jitterU = !isEdge ? ((rand() - 0.5) * 0.42) / skirtRows : 0;
+        const u = Math.max(0, Math.min(1, rawU + wave + jitterU));
+        const theta = u * (Math.PI * 0.5);
+
+        const baseH = sampleHeight(x, zSkirtStart, ridges);
+        z = zSkirtStart + Math.sin(theta) * skirtRadiusZ;
+        const relief =
+          (Math.sin(x * 0.42 + theta * 2.2) * 0.22 + Math.cos(x * 0.85 - theta * 1.8) * 0.12) *
+          Math.sin(u * Math.PI);
+        y = baseH * Math.cos(theta) - frontSkirtDrop * (1 - Math.cos(theta)) + relief;
       }
 
       grid.push([x, y, z]);
@@ -420,7 +441,7 @@ export function NvMountainScene({
       r.setSize(width, height, false);
       r.setClearColor(0x000000, 0);
       r.shadowMap.enabled = shadows;
-      if (shadows) r.shadowMap.type = THREE.PCFSoftShadowMap;
+      if (shadows) r.shadowMap.type = THREE.PCFShadowMap;
       r.toneMapping = THREE.ACESFilmicToneMapping;
       r.toneMappingExposure = 1.05;
       r.outputColorSpace = THREE.SRGBColorSpace;
@@ -692,6 +713,11 @@ export function NvMountainScene({
     let pointerY = 0;
     let smoothX = 0;
     let smoothY = 0;
+    let scrollPx = Math.min(
+      Math.max(window.scrollY, 0),
+      Math.max(frontContainer.clientHeight, 680)
+    );
+    let smoothScrollPx = scrollPx;
 
     const onPointerMove = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse') return;
@@ -699,7 +725,13 @@ export function NvMountainScene({
       pointerY = (e.clientY / window.innerHeight - 0.5) * 2;
     };
 
+    const onScroll = () => {
+      const maxScroll = Math.max(frontContainer.clientHeight, window.innerHeight, 680);
+      scrollPx = Math.min(Math.max(window.scrollY, 0), maxScroll);
+    };
+
     window.addEventListener('pointermove', onPointerMove, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
 
     const applyReducedMotionPose = () => {
       frontMountainGroup.position.set(settledFrontX, settledFrontY, 0);
@@ -738,28 +770,28 @@ export function NvMountainScene({
     );
     visibilityObserver.observe(frontContainer);
 
-    const REVEAL_DELAY_MS = 240;
-    const REVEAL_DURATION_MS = 2500;
+    const REVEAL_DURATION_MS = 2600;
     let revealStartedAt = 0;
     let revealDoneNotified = false;
 
     const renderSceneAt = (nowMs: number) => {
-      const elapsedSinceReveal = revealStartedAt ? nowMs - revealStartedAt : 0;
+      const elapsedSinceReveal = revealStartedAt ? Math.max(0, nowMs - revealStartedAt) : 0;
       const elapsedSec = elapsedSinceReveal / 1000;
 
       const rawT = prefersReducedMotion
         ? 1
-        : Math.max(0, Math.min(1, (elapsedSinceReveal - REVEAL_DELAY_MS) / REVEAL_DURATION_MS));
-      const revealProgress = easeInOutQuint(rawT);
+        : Math.max(0, Math.min(1, elapsedSinceReveal / REVEAL_DURATION_MS));
+      const revealProgress = easeOutCubic(rawT);
       const remaining = 1 - revealProgress;
 
-      if (!revealDoneNotified && rawT >= 0.8) {
+      if (!revealDoneNotified && revealProgress >= 0.72) {
         revealDoneNotified = true;
         onRevealCompleteRef.current?.();
       }
 
       smoothX += (pointerX - smoothX) * 0.045;
       smoothY += (pointerY - smoothY) * 0.045;
+      smoothScrollPx += (scrollPx - smoothScrollPx) * 0.16;
 
       const idleX = prefersReducedMotion ? 0 : Math.sin(elapsedSec * 0.3) * 0.22;
       const idleY = prefersReducedMotion ? 0 : Math.cos(elapsedSec * 0.24) * 0.06;
@@ -800,8 +832,11 @@ export function NvMountainScene({
         flagMesh.rotation.y = Math.sin(elapsedSec * 3.0) * 0.16;
       }
 
-      // Sincroniza en el mismo frame RAF la salida del texto entre ambas montañas 3D
-      onMotionFrameRef.current?.({ revealProgress });
+      // Sincroniza en el mismo frame RAF la salida del texto y el paralaje al scroll (1 : 1.3 : 1.5)
+      onMotionFrameRef.current?.({
+        revealProgress,
+        scrollPx: prefersReducedMotion ? 0 : smoothScrollPx,
+      });
 
       backRenderer.render(backScene, backCamera);
       frontRenderer.render(frontScene, frontCamera);
@@ -867,6 +902,7 @@ export function NvMountainScene({
       window.cancelAnimationFrame(readyFrameId);
       window.cancelAnimationFrame(rafId);
       window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('scroll', onScroll);
       resizeObserver.disconnect();
       visibilityObserver.disconnect();
 

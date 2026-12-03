@@ -1,14 +1,23 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, X } from 'lucide-react';
 import { NEVERAND_DATA, getWhatsAppUrl } from '@/data/neverandData';
 import { NeverandLogo } from './NeverandLogo';
 
-export function Header() {
+const NAV_REVEAL_EASE = [0.16, 1, 0.3, 1] as const;
+
+interface HeaderProps {
+  revealed?: boolean;
+}
+
+export function Header({ revealed = true }: HeaderProps) {
+  const prefersReducedMotion = useReducedMotion();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const contactHref = getWhatsAppUrl();
+  const showNav = Boolean(prefersReducedMotion || revealed);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 36);
@@ -38,8 +47,11 @@ export function Header() {
           scrolled ? 'pt-3 sm:pt-4 px-3 sm:px-6' : 'pt-0 px-0'
         }`}
       >
-        <div
-          className={`nv-enter-nav pointer-events-auto mx-auto flex items-center justify-between gap-4 transition-[max-width,height,padding,border-radius,background-color,border-color,box-shadow] duration-[420ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        <motion.div
+          initial={showNav ? { opacity: 1, y: 0 } : { opacity: 0, y: -18 }}
+          animate={showNav ? { opacity: 1, y: 0 } : { opacity: 0, y: -18 }}
+          transition={{ duration: 0.65, ease: NAV_REVEAL_EASE }}
+          className={`${showNav ? 'pointer-events-auto' : 'pointer-events-none'} mx-auto flex items-center justify-between gap-4 transition-[max-width,height,padding,border-radius,background-color,border-color,box-shadow] duration-[420ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
             scrolled
               ? 'max-w-[980px] h-[60px] px-4 sm:px-5 rounded-full bg-[var(--nv-nav-pill-bg)] backdrop-blur-xl border border-[var(--nv-nav-pill-border)] shadow-[var(--nv-nav-pill-shadow)]'
               : 'max-w-7xl h-[80px] px-5 sm:px-8 rounded-none bg-transparent border border-transparent shadow-none'
@@ -109,7 +121,7 @@ export function Header() {
               </span>
             )}
           </button>
-        </div>
+        </motion.div>
       </header>
 
       {/* Menú móvil a pantalla completa (100dvh) */}

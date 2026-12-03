@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useCallback } from 'react';
 import { Header } from '@/components/neverand/Header';
 import { HeroSection } from '@/components/neverand/HeroSection';
 import { MechanismSection } from '@/components/neverand/MechanismSection';
@@ -10,12 +10,17 @@ import { MetricsSection } from '@/components/neverand/MetricsSection';
 import { FinalCtaAndFooter } from '@/components/neverand/FinalCtaAndFooter';
 
 export default function HomePage() {
+  const [heroRevealed, setHeroRevealed] = useState(false);
+  const handleHeroRevealDone = useCallback(() => {
+    setHeroRevealed(true);
+  }, []);
+
   return (
     <div className="min-h-screen flex flex-col bg-[var(--nv-bg)] text-[var(--nv-ink)]">
-      <Header />
+      <Header revealed={heroRevealed} />
 
       <main className="flex-1">
-        <HeroSection />
+        <HeroSection onRevealDone={handleHeroRevealDone} />
         <MechanismSection />
         <WorkSection />
         <ServicesSection />
