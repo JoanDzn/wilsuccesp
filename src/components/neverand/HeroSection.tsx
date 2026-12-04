@@ -4,7 +4,7 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { ArrowRight, Play, X, Pause, RotateCcw } from 'lucide-react';
+import { ArrowRight, Play } from 'lucide-react';
 import { NEVERAND_DATA, getWhatsAppUrl } from '@/data/neverandData';
 import { NeverandLogo } from './NeverandLogo';
 import { OrganicUnderline } from './VisualPrimitives';
@@ -15,7 +15,6 @@ const NvMountainScene = dynamic(
   { ssr: false }
 );
 
-const SPEEDS = ['1.0×', '1.2×', '1.5×'] as const;
 const REVEAL_EASE = [0.16, 1, 0.3, 1] as const;
 
 interface HeroSectionProps {
@@ -28,9 +27,6 @@ export function HeroSection({ onRevealDone }: HeroSectionProps) {
 
   const [sceneReady, setSceneReady] = useState(false);
   const [revealDone, setRevealDone] = useState(false);
-  const [videoModalOpen, setVideoModalOpen] = useState(false);
-  const [isPlaying, setIsPlaying] = useState(true);
-  const [speedIdx, setSpeedIdx] = useState(1);
 
   // Refs directas para actualizar la entrada en el mismo frame RAF que el WebGL (0 re-renders)
   const textStageRef = useRef<HTMLDivElement>(null);
@@ -120,15 +116,6 @@ export function HeroSection({ onRevealDone }: HeroSectionProps) {
       window.clearTimeout(safetyTimer);
     };
   }, [sceneReady]);
-
-  useEffect(() => {
-    if (!videoModalOpen) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setVideoModalOpen(false);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [videoModalOpen]);
 
   const showCtas = Boolean(prefersReducedMotion || revealDone);
 
@@ -314,12 +301,8 @@ export function HeroSection({ onRevealDone }: HeroSectionProps) {
               <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
             </motion.a>
 
-            <motion.button
-              type="button"
-              onClick={() => {
-                setIsPlaying(true);
-                setVideoModalOpen(true);
-              }}
+            <motion.a
+              href="#trabajos"
               initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
               animate={showCtas ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
               transition={{ duration: 0.65, delay: 0.16, ease: REVEAL_EASE }}
@@ -327,100 +310,9 @@ export function HeroSection({ onRevealDone }: HeroSectionProps) {
             >
               <Play className="w-3.5 h-3.5 fill-[#111111] text-[#111111]" />
               <span>{hero.secondaryCtaLabel}</span>
-            </motion.button>
+            </motion.a>
           </div>
         </div>
-
-        {/* Modal limpio de presentación VSL bajo demanda */}
-        {videoModalOpen && (
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label="Presentación del sistema Neverand Agency"
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
-            onClick={() => setVideoModalOpen(false)}
-          >
-            <div
-              className="relative w-full max-w-[820px] rounded-[24px] bg-[#111218] border border-white/12 p-2 shadow-2xl"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="flex items-center justify-between px-3 py-2">
-                <div className="flex items-center gap-2">
-                  <NeverandLogo variant="dark" size="sm" showText={false} />
-                  <span className="text-[12px] font-medium text-[#A1A6B4]">
-                    {hero.vslHeadline}
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setVideoModalOpen(false)}
-                  aria-label="Cerrar presentación"
-                  className="w-8 h-8 rounded-full border border-white/12 text-[#F5F6FA] hover:bg-white/10 flex items-center justify-center cursor-pointer"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-
-              <div className="relative aspect-video w-full overflow-hidden rounded-[18px] bg-[#09090B]">
-                <Image
-                  src={hero.vslImage}
-                  alt="Presentación del sistema Neverand Agency"
-                  fill
-                  sizes="820px"
-                  className="object-cover brightness-75"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#09090B]/90 via-[#09090B]/30 to-transparent" />
-
-                <div className="absolute inset-0 flex flex-col justify-between p-5 sm:p-7 text-left">
-                  <div className="flex justify-end">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1B64F2]/90 px-3 py-1 text-[11px] font-medium text-white tabular-nums">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#60A5FA] animate-pulse" />
-                      {isPlaying ? `Reproduciendo · ${SPEEDS[speedIdx]}` : 'En pausa'}
-                    </span>
-                  </div>
-
-                  <div className="max-w-[520px] rounded-2xl bg-[#09090B]/88 border border-white/10 p-5">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#60A5FA]">
-                      Sistema Neverand · 90 días
-                    </p>
-                    <ul className="mt-2.5 space-y-1.5 text-[13px] text-[#F5F6FA]/90">
-                      <li>• Semana 1–2: Auditoría de posicionamiento, línea visual y perfil embudo.</li>
-                      <li>• Semana 3–6: Célula dedicada (YouTube largo + 20–30 piezas cortas/mes).</li>
-                      <li>• Semana 7–12: Iteración por retención, CTR y flujo constante de clientes.</li>
-                    </ul>
-                  </div>
-
-                  <div className="flex items-center gap-3 rounded-xl bg-[#09090B]/90 border border-white/10 px-4 py-2.5">
-                    <button
-                      type="button"
-                      onClick={() => setIsPlaying((p) => !p)}
-                      aria-label={isPlaying ? 'Pausar presentación' : 'Reanudar presentación'}
-                      className="w-8 h-8 rounded-full bg-[#1B64F2] text-white flex items-center justify-center shrink-0 cursor-pointer hover:bg-[#1550C4]"
-                    >
-                      {isPlaying ? (
-                        <Pause className="w-4 h-4 fill-white" />
-                      ) : (
-                        <Play className="w-4 h-4 fill-white ml-0.5" />
-                      )}
-                    </button>
-                    <div className="flex-1 h-1 rounded-full bg-white/15 overflow-hidden">
-                      <div className="h-full w-2/5 rounded-full bg-[#1B64F2]" />
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => setSpeedIdx((prev) => (prev + 1) % SPEEDS.length)}
-                      className="inline-flex items-center gap-1 text-[11px] font-medium text-[#A1A6B4] hover:text-white tabular-nums cursor-pointer"
-                    >
-                      <RotateCcw className="w-3 h-3" />
-                      <span>{SPEEDS[speedIdx]}</span>
-                    </button>
-                    <span className="text-[11px] text-[#717787] tabular-nums">{hero.vslDuration}</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
       </section>
     </>
   );

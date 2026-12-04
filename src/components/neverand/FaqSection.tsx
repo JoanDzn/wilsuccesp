@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { Plus } from 'lucide-react';
 import { NEVERAND_DATA } from '@/data/neverandData';
+import { ScrollReveal } from './ScrollReveal';
 
 const FAQ_EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -21,26 +22,28 @@ export function FaqSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
           {/* Columna izquierda: encabezado editorial fijo */}
           <div className="lg:col-span-4 lg:sticky lg:top-28">
-            <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[var(--nv-accent)]">
-              {faq.label}
-            </p>
-            <h2 className="mt-3.5 text-[32px] sm:text-[42px] lg:text-[44px] font-bold tracking-[-0.032em] leading-[1.06] text-[var(--nv-ink)] text-balance">
-              {faq.title}
-            </h2>
-            <p className="mt-4 text-[15.5px] font-normal leading-[1.6] text-[var(--nv-ink-2)]">
-              {faq.subtitle}
-            </p>
+            <ScrollReveal variant="heading">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[var(--nv-accent)]">
+                {faq.label}
+              </p>
+              <h2 className="mt-3.5 text-[32px] sm:text-[42px] lg:text-[44px] font-bold tracking-[-0.032em] leading-[1.06] text-[var(--nv-ink)] text-balance">
+                {faq.title}
+              </h2>
+              <p className="mt-4 text-[15.5px] font-normal leading-[1.6] text-[var(--nv-ink-2)]">
+                {faq.subtitle}
+              </p>
+            </ScrollReveal>
           </div>
 
           {/* Columna derecha: acordeón minimalista con líneas limpias */}
           <div className="lg:col-span-8 divide-y divide-[var(--nv-line)] border-y border-[var(--nv-line)]">
-            {faq.items.map((item) => {
+            {faq.items.map((item, idx) => {
               const isOpen = openId === item.id;
               const panelId = `${item.id}-panel`;
               const buttonId = `${item.id}-button`;
 
               return (
-                <div key={item.id}>
+                <ScrollReveal key={item.id} variant="up" delay={Math.min(idx * 45, 180)}>
                   <button
                     id={buttonId}
                     type="button"
@@ -82,7 +85,7 @@ export function FaqSection() {
                       </motion.div>
                     )}
                   </AnimatePresence>
-                </div>
+                </ScrollReveal>
               );
             })}
           </div>

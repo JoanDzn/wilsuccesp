@@ -276,6 +276,52 @@ html[data-theme="light"] .nv-logo-mark {
   animation: nvMarquee var(--nv-marquee-duration, 44s) linear infinite;
 }
 
+/* Aparición progresiva al scrollear (visible por defecto sin JS; acelerada en GPU) */
+.nv-sr[data-reveal='hidden'] {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  will-change: opacity, transform;
+}
+
+.nv-sr[data-sr-variant='heading'][data-reveal='hidden'] {
+  transform: translate3d(0, 20px, 0);
+  filter: blur(4px);
+  will-change: opacity, transform, filter;
+}
+
+.nv-sr[data-sr-variant='scale'][data-reveal='hidden'] {
+  transform: translate3d(0, 26px, 0) scale(0.975);
+}
+
+.nv-sr[data-sr-variant='fade'][data-reveal='hidden'] {
+  transform: translate3d(0, 12px, 0);
+}
+
+.nv-sr[data-reveal='visible'] {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition:
+    opacity 620ms cubic-bezier(0.16, 1, 0.3, 1) var(--nv-sr-delay, 0ms),
+    transform 680ms cubic-bezier(0.16, 1, 0.3, 1) var(--nv-sr-delay, 0ms),
+    filter 620ms cubic-bezier(0.16, 1, 0.3, 1) var(--nv-sr-delay, 0ms);
+}
+
+.nv-sr[data-sr-variant='scale'][data-reveal='visible'] {
+  transition-duration: 680ms, 740ms, 620ms;
+}
+
+.nv-sr[data-sr-variant='fade'][data-reveal='visible'] {
+  transition-duration: 500ms, 540ms, 500ms;
+}
+
+.nv-sr[data-reveal='settled'] {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  will-change: auto;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -291,5 +337,17 @@ html[data-theme="light"] .nv-logo-mark {
   .nv-reveal-cta {
     animation: nvEnterFadeOnly 220ms ease-out both;
     transform: none;
+  }
+  .nv-sr[data-reveal='hidden'],
+  .nv-sr[data-sr-variant='heading'][data-reveal='hidden'],
+  .nv-sr[data-sr-variant='scale'][data-reveal='hidden'],
+  .nv-sr[data-sr-variant='fade'][data-reveal='hidden'] {
+    transform: none;
+    filter: none;
+  }
+  .nv-sr[data-reveal='visible'],
+  .nv-sr[data-sr-variant='scale'][data-reveal='visible'],
+  .nv-sr[data-sr-variant='fade'][data-reveal='visible'] {
+    transition: opacity 240ms ease-out 0ms;
   }
 }

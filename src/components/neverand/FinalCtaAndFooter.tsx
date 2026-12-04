@@ -6,6 +6,7 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { NEVERAND_DATA, getWhatsAppUrl } from '@/data/neverandData';
 import { NeverandLogo } from './NeverandLogo';
 import { VerifiedCheck } from './VisualPrimitives';
+import { ScrollReveal } from './ScrollReveal';
 
 export function FinalCtaAndFooter() {
   const { finalCta, brand } = NEVERAND_DATA;
@@ -14,8 +15,9 @@ export function FinalCtaAndFooter() {
     <>
       {/* Bloque CTA Final en Azul Noche Profundo con carrusel continuo de miniaturas YouTube */}
       <section id="aplicar" className="bg-[var(--nv-bg)] pt-10 pb-20 sm:pt-14 sm:pb-24 px-5 sm:px-8">
-        <div
-          className="max-w-7xl mx-auto rounded-[28px] sm:rounded-[36px] text-[#F5F6FA] border border-[#1B64F2]/30 pt-8 pb-14 sm:pt-12 sm:pb-20 px-5 sm:px-10 overflow-hidden shadow-[0_32px_90px_-24px_rgba(27,100,242,0.28)]"
+        <ScrollReveal variant="scale" className="max-w-7xl mx-auto">
+          <div
+            className="rounded-[28px] sm:rounded-[36px] text-[#F5F6FA] border border-[#1B64F2]/30 pt-8 pb-14 sm:pt-12 sm:pb-20 px-5 sm:px-10 overflow-hidden shadow-[0_32px_90px_-24px_rgba(27,100,242,0.28)]"
           style={{
             background:
               'radial-gradient(90% 65% at 50% 0%, rgba(27,100,242,0.22) 0%, #0C1324 52%, #0B0D14 100%)',
@@ -93,12 +95,16 @@ export function FinalCtaAndFooter() {
               {finalCta.footnote}
             </p>
           </div>
-        </div>
+          </div>
+        </ScrollReveal>
       </section>
 
       {/* Footer minimalista: @NeverandAgency (izq) · Logo (centro) · Instagram (der) */}
       <footer className="bg-[var(--nv-bg)] border-t border-[var(--nv-line)]">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 py-8 flex items-center justify-between gap-4">
+        <ScrollReveal
+          variant="fade"
+          className="max-w-7xl mx-auto px-5 sm:px-8 py-8 flex items-center justify-between gap-4"
+        >
           <span className="text-[14px] font-medium tracking-[-0.01em] text-[var(--nv-ink-2)]">
             {brand.handle}
           </span>
@@ -120,7 +126,7 @@ export function FinalCtaAndFooter() {
             <span>Instagram</span>
             <ArrowUpRight className="w-3.5 h-3.5 text-[var(--nv-ink-3)]" />
           </a>
-        </div>
+        </ScrollReveal>
       </footer>
     </>
   );

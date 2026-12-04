@@ -51,7 +51,7 @@ export function Header({ revealed = true }: HeaderProps) {
           initial={showNav ? { opacity: 1, y: 0 } : { opacity: 0, y: -18 }}
           animate={showNav ? { opacity: 1, y: 0 } : { opacity: 0, y: -18 }}
           transition={{ duration: 0.65, ease: NAV_REVEAL_EASE }}
-          className={`${showNav ? 'pointer-events-auto' : 'pointer-events-none'} mx-auto flex items-center justify-between gap-4 transition-[max-width,height,padding,border-radius,background-color,border-color,box-shadow] duration-[420ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          className={`relative ${showNav ? 'pointer-events-auto' : 'pointer-events-none'} mx-auto flex items-center justify-between gap-4 transition-[max-width,height,padding,border-radius,background-color,border-color,box-shadow] duration-[420ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
             scrolled
               ? 'max-w-[980px] h-[60px] px-4 sm:px-5 rounded-full bg-[var(--nv-nav-pill-bg)] backdrop-blur-xl border border-[var(--nv-nav-pill-border)] shadow-[var(--nv-nav-pill-shadow)]'
               : 'max-w-7xl h-[80px] px-5 sm:px-8 rounded-none bg-transparent border border-transparent shadow-none'
@@ -70,10 +70,10 @@ export function Header({ revealed = true }: HeaderProps) {
             />
           </a>
 
-          {/* Centro: 3 enlaces limpios con espaciado generoso */}
+          {/* Centro: 3 enlaces geométricamente centrados con independencia del ancho del CTA */}
           <nav
             aria-label="Navegación principal"
-            className={`hidden md:flex items-center transition-[gap] duration-[420ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
+            className={`hidden md:flex md:absolute md:left-1/2 md:-translate-x-1/2 items-center transition-[gap] duration-[420ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
               scrolled ? 'gap-7 lg:gap-9' : 'gap-9 lg:gap-11'
             }`}
           >
@@ -98,7 +98,7 @@ export function Header({ revealed = true }: HeaderProps) {
                 scrolled ? 'px-4.5 py-2 text-[13.5px]' : 'px-5.5 py-2.5 text-[14px]'
               }`}
             >
-              <span>Aplicar</span>
+              <span>Contactar</span>
               <ArrowRight className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" />
             </a>
           </div>
@@ -182,7 +182,7 @@ export function Header({ revealed = true }: HeaderProps) {
               onClick={() => setMobileOpen(false)}
               className="group w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#1B64F2] hover:bg-[#1550C4] text-white px-6 py-4 text-[15px] font-semibold transition-colors"
             >
-              <span>Aplicar</span>
+              <span>Contactar</span>
               <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
             </a>
             <p className="mt-4 text-center text-[12px] text-[var(--nv-ink-3)]">

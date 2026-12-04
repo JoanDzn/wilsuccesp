@@ -4,6 +4,7 @@ import React from 'react';
 import Image from 'next/image';
 import { NEVERAND_DATA } from '@/data/neverandData';
 import { VerifiedCheck } from './VisualPrimitives';
+import { ScrollReveal } from './ScrollReveal';
 
 const INSTAGRAM_STORY_RING =
   'linear-gradient(45deg, #FFD600 0%, #FF7A00 28%, #FF0069 62%, #D300C5 100%)';
@@ -19,7 +20,7 @@ export function MechanismSection() {
       className="relative bg-[var(--nv-bg)] py-20 sm:py-28 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        <div className="max-w-[680px]">
+        <ScrollReveal variant="heading" className="max-w-[680px]">
           <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[var(--nv-accent)]">
             Creadores
           </p>
@@ -29,14 +30,14 @@ export function MechanismSection() {
           <p className="mt-4 max-w-xl text-[15.5px] sm:text-[16.5px] font-normal leading-[1.6] text-[var(--nv-ink-2)]">
             Creadores y fundadores reales con los que producimos piezas largas y cortas cada semana.
           </p>
-        </div>
+        </ScrollReveal>
       </div>
 
       {/* Carrusel infinito estilo Historias de Instagram (sin difuminado lateral en móvil y enlace directo a Instagram) */}
-      <div className="mt-14 sm:mt-16 nv-edge-fade-mask overflow-hidden py-2">
+      <ScrollReveal variant="scale" delay={100} className="mt-14 sm:mt-16 nv-edge-fade-mask overflow-hidden py-2">
         <div
           className="nv-marquee-track"
-          style={{ '--nv-marquee-duration': '136s' } as React.CSSProperties}
+          style={{ '--nv-marquee-duration': '148s' } as React.CSSProperties}
         >
           {[0, 1].map((groupIdx) => (
             <div
@@ -67,7 +68,8 @@ export function MechanismSection() {
                             src={card.image}
                             alt={`${card.name} (${card.handle})`}
                             fill
-                            sizes="220px"
+                            sizes="320px"
+                            quality={92}
                             className="object-cover"
                             style={
                               card.imageCrop
@@ -96,7 +98,7 @@ export function MechanismSection() {
             </div>
           ))}
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   );
 }
