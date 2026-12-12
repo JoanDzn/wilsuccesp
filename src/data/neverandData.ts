@@ -69,15 +69,24 @@ export interface AgencyService {
 }
 
 export interface PlanFeature {
+  lead?: string;
   text: string;
   included: boolean;
   badge?: string;
   badgeStyle?: 'subtle' | 'solid';
 }
 
+export interface PlanSpec {
+  label: string;
+  value: string;
+}
+
 export interface PricingPlan {
   id: string;
   name: string;
+  tierLabel?: string;
+  highlightTag?: string;
+  surface?: 'midnight' | 'light';
   tagline: string;
   price: string;
   period: string;
@@ -86,6 +95,7 @@ export interface PricingPlan {
   icon: 'zap' | 'star' | 'shield';
   recommended?: boolean;
   recommendedLabel?: string;
+  specs?: PlanSpec[];
   features: PlanFeature[];
 }
 
@@ -153,6 +163,20 @@ export interface StudioLabCard {
 }
 
 export const WHATSAPP_NUMBER = '34600000000';
+
+/**
+ * Destinos centralizados para el embudo de calificación pre-calendario.
+ * Pega tus URLs reales (https://...) cuando las tengas listas:
+ * - Si `internationalCalendarUrl` queda vacío, el lead calificado abre WhatsApp con etiqueta [LEAD INTERNACIONAL CALIFICADO].
+ * - Si `localCalendarUrl` queda vacío, el lead calificado abre WhatsApp con etiqueta [LEAD LOCAL CALIFICADO].
+ */
+export const QUALIFICATION_CONFIG = {
+  internationalCalendarUrl: '',
+  localCalendarUrl: '',
+  freeResourceUrl: 'https://instagram.com/neverandagency',
+  freeResourceLabel: 'Ver contenido gratuito en @NeverandAgency',
+  qualificationMicrocopy: 'Cupos limitados por mes · Sujeto a evaluación de viabilidad comercial.',
+} as const;
 
 export function getWhatsAppUrl(customMessage?: string) {
   const text =
@@ -998,90 +1022,181 @@ export const NEVERAND_DATA = {
     label: 'Planes y modalidades',
     title: 'Sistemas de autoridad diseñados para generar intención de compra.',
     subtitle:
-      'Las vistas virales no pagan facturas; la autoridad y la intención de compra sí. No vendemos edición suelta ni community management: elegimos la estructura exacta según tu mercado.',
+      'No vendemos edición suelta ni community management. Selecciona tu mercado para ver la estructura exacta según tu etapa.',
     termsFootnote:
       'Condiciones de inicio: pago 100% por adelantado · Sin recargo vía USDT (Binance), Zelle o transferencia (PayPal incluye comisión de plataforma) · Hasta 2 rondas de revisión dentro de las 48h posteriores a la entrega.',
     markets: [
       {
-        id: 'internacional',
-        badge: 'OFERTA INTERNACIONAL · DONE-FOR-YOU',
-        title: 'Authority & Conversion Engine',
-        description:
-          'Para fundadores, creadores referentes, coaches, mentores, infoproductores y firmas High-Ticket con oferta validada. Mecanismo de Extracción Modular de Autoridad: piezas madre de YouTube (12–15 min) convertidas de forma nativa en micro-contenidos comerciales.',
-        items: [
-          {
-            id: 'intl-mensual',
-            name: 'Plan Mensual Flexible',
-            tagline:
-              'Ejecución mensual integral sin permanencia en 1 o 2 sesiones de grabación al mes.',
-            price: '',
-            period: '',
-            ctaLabel: 'Aplicar al Plan Mensual',
-            icon: 'zap',
-            features: [
-              { text: '4–6 videos largos de YouTube (12–15 min) con estilo propio', included: true },
-              { text: '16–20 Reels y Shorts nativos con ángulos comerciales', included: true },
-              { text: 'Guionización comercial, títulos y miniaturas de alto CTR', included: true },
-              { text: 'Infraestructura orgánica: bio, CTAs y embudo DM/agenda', included: true },
-            ],
-          },
-          {
-            id: 'intl-trimestral',
-            name: 'Programa Trimestral (90 Días)',
-            tagline:
-              'Sistema Done-For-You completo con hoja de ruta a 90 días para autoridad sostenida.',
-            price: '',
-            period: '',
-            ctaLabel: 'Aplicar al Programa 90 Días',
-            icon: 'star',
-            recommended: true,
-            recommendedLabel: 'RECOMENDADO · 90 DÍAS',
-            features: [
-              { text: 'Auditoría profunda de posicionamiento y hoja de ruta a 90 días', included: true, badge: '90 DÍAS', badgeStyle: 'solid' },
-              { text: '4–6 YouTube largos + 16–20 Reels/Shorts nativos al mes', included: true },
-              { text: 'Investigación, guiones comerciales y empaquetado de alto CTR', included: true },
-              { text: 'Infraestructura completa de conversión (bio, CTAs y embudo DM)', included: true },
-            ],
-          },
-        ],
-      },
-      {
         id: 'local-venezuela',
-        badge: 'OFERTA LOCAL (VENEZUELA) · CONSULTORÍA Y DIRECCIÓN COMERCIAL',
-        title: 'Criterio Comercial & Dirección Ejecutiva',
+        badge: 'LOCAL · VENEZUELA',
+        title: 'Empresas y Negocios',
         description:
-          'Para negocios consolidados con flujo de caja activo (clínicas, odontología, inmobiliarias, concesionarios, academias, B2B, retail y hospitalidad) que quieren ventas en WhatsApp o tienda física aprovechando su capacidad interna sin inflar costos fijos.',
+          'Para empresas con equipo o capacidad de grabación que necesitan dirección comercial y guiones que vendan.',
         items: [
           {
             id: 'local-sprint',
             name: 'Nivel 1 · Diagnóstico & Sprint Comercial',
+            tierLabel: 'PASO 1 · SPRINT DE 10 DÍAS',
+            highlightTag: 'Oferta de entrada',
+            surface: 'light',
             tagline:
-              'Sprint intensivo de 10 días para ordenar tu oferta, comunicación y flujo comercial.',
+              'Sprint intensivo de 10 días para ordenar tu oferta, comunicación y flujo comercial antes de escalar.',
             price: '',
             period: '',
             ctaLabel: 'Iniciar Diagnóstico (10 Días)',
             icon: 'zap',
+            specs: [
+              { label: 'Duración', value: '10 días intensivos' },
+              { label: 'Entregable clave', value: '12–15 guiones + 90m' },
+            ],
             features: [
-              { text: 'Auditoría de comunicación, oferta y atención en WhatsApp/DM', included: true },
-              { text: 'Definición clara de diferenciales competitivos del negocio', included: true },
-              { text: 'Playbook con 12–15 conceptos y guiones listos para grabar', included: true, badge: 'PLAYBOOK', badgeStyle: 'subtle' },
-              { text: 'Sesión privada de dirección (90 min) para tu equipo', included: true },
+              {
+                lead: 'Auditoría comercial 360°:',
+                text: 'revisión de oferta, comunicación y atención en WhatsApp/DM.',
+                included: true,
+              },
+              {
+                lead: 'Diferenciación clara:',
+                text: 'definición exacta de tus ventajas competitivas en el mercado.',
+                included: true,
+              },
+              {
+                lead: 'Playbook accionable:',
+                text: '12–15 conceptos y guiones listos para que tu equipo grabe.',
+                included: true,
+              },
+              {
+                lead: 'Sesión privada (90 min):',
+                text: 'dirección estratégica y bajada a tierra con tu equipo.',
+                included: true,
+              },
             ],
           },
           {
             id: 'local-retainer',
             name: 'Nivel 2 · Dirección Creativa & Ventas',
+            tierLabel: 'PASO 2 · DIRECCIÓN MENSUAL',
+            highlightTag: 'Acompañamiento continuo',
+            surface: 'midnight',
             tagline:
-              'Dirección creativa y comercial mes a mes para transformar vistas en ventas reales.',
+              'Dirección creativa y comercial mes a mes para transformar vistas en oportunidades reales de venta.',
             price: '',
             period: '',
             ctaLabel: 'Aplicar a Dirección Mensual',
             icon: 'shield',
+            specs: [
+              { label: 'Cadencia', value: '4 sesiones / mes' },
+              { label: 'Guiones de venta', value: '8–12 al mes' },
+            ],
             features: [
-              { text: '4 sesiones mensuales de dirección creativa y comercial', included: true },
-              { text: '8 a 12 guiones mensuales orientados a conversión y ventas', included: true },
-              { text: 'Supervisión técnica y comercial antes de publicar', included: true },
-              { text: 'Cierre en WhatsApp/DM + add-on opcional de producción', included: true, badge: 'WHATSAPP', badgeStyle: 'solid' },
+              {
+                lead: 'Dirección continua:',
+                text: '4 sesiones mensuales de estrategia creativa y comercial.',
+                included: true,
+              },
+              {
+                lead: 'Guiones orientados a venta:',
+                text: '8 a 12 guiones mensuales estructurados para convertir.',
+                included: true,
+              },
+              {
+                lead: 'Control de calidad:',
+                text: 'supervisión técnica y comercial antes de cada publicación.',
+                included: true,
+              },
+              {
+                lead: 'Cierre en WhatsApp/DM:',
+                text: 'optimización de conversión + add-on opcional de producción.',
+                included: true,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'internacional',
+        badge: 'INTERNACIONAL · DONE-FOR-YOU',
+        title: 'Marcas Personales y Expertos',
+        description:
+          'Para creadores, coaches y consultores que quieren delegar todo su ecosistema en YouTube y short-form.',
+        items: [
+          {
+            id: 'intl-trimestral',
+            name: 'Programa Trimestral (90 Días)',
+            tierLabel: 'ECOSISTEMA COMPLETO · 90 DÍAS',
+            surface: 'midnight',
+            tagline:
+              'Sistema Done-For-You con hoja de ruta a 90 días para construir autoridad sostenida y captación predecible.',
+            price: '',
+            period: '',
+            ctaLabel: 'Aplicar al Programa 90 Días',
+            icon: 'star',
+            recommended: true,
+            recommendedLabel: 'Recomendado · 90 días',
+            specs: [
+              { label: 'Horizonte', value: '90 días · Hoja de ruta' },
+              { label: 'Producción mensual', value: '4–6 YT + 16–20 Reels' },
+            ],
+            features: [
+              {
+                lead: 'Hoja de ruta a 90 días:',
+                text: 'auditoría profunda de posicionamiento y estrategia comercial.',
+                included: true,
+              },
+              {
+                lead: 'Producción integral:',
+                text: '4–6 YouTube largos y 16–20 Reels/Shorts nativos cada mes.',
+                included: true,
+              },
+              {
+                lead: 'Empaquetado de alto CTR:',
+                text: 'investigación, guiones comerciales, títulos y miniaturas.',
+                included: true,
+              },
+              {
+                lead: 'Infraestructura de conversión:',
+                text: 'optimización de bio, CTAs y embudo orgánico a DM/agenda.',
+                included: true,
+              },
+            ],
+          },
+          {
+            id: 'intl-mensual',
+            name: 'Plan Mensual Flexible',
+            tierLabel: 'MODALIDAD FLEXIBLE · MES A MES',
+            highlightTag: 'Sin permanencia',
+            surface: 'light',
+            tagline:
+              'Ejecución mensual integral sin permanencia: tú solo grabas en 1 o 2 sesiones al mes y delegas el resto.',
+            price: '',
+            period: '',
+            ctaLabel: 'Aplicar al Plan Mensual',
+            icon: 'zap',
+            specs: [
+              { label: 'Compromiso', value: 'Mes a mes · Flexible' },
+              { label: 'Tu dedicación', value: '1–2 grabaciones / mes' },
+            ],
+            features: [
+              {
+                lead: 'YouTube largo a medida:',
+                text: '4–6 videos (12–15 min) mensuales con identidad propia.',
+                included: true,
+              },
+              {
+                lead: 'Short-form comercial:',
+                text: '16–20 Reels y Shorts nativos con ángulos de venta.',
+                included: true,
+              },
+              {
+                lead: 'Dirección de packaging:',
+                text: 'guionización comercial, títulos y miniaturas de alto CTR.',
+                included: true,
+              },
+              {
+                lead: 'Sistema orgánico activo:',
+                text: 'bio, CTAs y embudo DM/agenda sin contrato trimestral.',
+                included: true,
+              },
             ],
           },
         ],
